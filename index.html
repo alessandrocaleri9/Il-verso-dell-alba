@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Frase del Giorno</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#17110b;color:#e9dcc0;font-family:Georgia,serif;text-align:center}
+main{margin:20px;padding:36px 22px;max-width:520px;border:3px double #9c7c47;background:#231a10;box-shadow:0 0 40px #000 inset}
+h1{font-size:1.1rem;letter-spacing:3px;text-transform:uppercase;color:#c9a86a}
+#frase{font-size:1.6rem;line-height:1.5;font-style:italic}
+#autore{font-size:1.1rem;margin-bottom:4px}
+#fonte{font-size:.85rem;color:#a8946c}
+button{font-family:Georgia,serif;font-size:1rem;margin:8px 4px;padding:12px 18px;background:none;color:#e9dcc0;border:1px solid #9c7c47;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>La Frase del Giorno</h1>
+<p id="frase"></p>
+<p id="autore"></p>
+<p id="fonte"></p>
+<button id="wa">Invia su WhatsApp</button>
+<button id="altra">Un’altra frase</button>
+</main>
+<script>
+const F=[
+["Tutto il resto è degli altri, solo il tempo è nostro.","Seneca","Lettere a Lucilio, 1"],
+["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca","Lettere a Lucilio, 104"],
+["Il modo migliore di difendersi è non diventare come chi ti offende.","Marco Aurelio","Pensieri, libro 6"],
+["Basta discutere su come deve essere un uomo buono: siilo.","Marco Aurelio","Pensieri, libro 10"],
+["Non sono le cose a turbarci, ma i giudizi che diamo sulle cose.","Epitteto","Manuale, 5"],
+["Alcune cose dipendono da noi, altre no.","Epitteto","Manuale, 1"],
+["Cogli l’attimo, fidandoti il meno possibile del domani.","Orazio","Odi, libro 1"],
+["Chi ha cominciato è già a metà dell’opera.","Orazio","Epistole, libro 1"],
+["Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.","Dante","Inferno, canto 26"],
+["Non ragioniam di lor, ma guarda e passa.","Dante","Inferno, canto 3"],
+["E quindi uscimmo a riveder le stelle.","Dante","Inferno, canto 34"],
+["Perder tempo a chi più sa più spiace.","Dante","Purgatorio, canto 3"],
+["Chi vuol esser lieto, sia: di doman non c’è certezza.","Lorenzo de’ Medici","Canzona di Bacco"],
+["Il cuore ha le sue ragioni, che la ragione non conosce.","Pascal","Pensieri"],
+["L’uomo è solo una canna, la più debole della natura, ma è una canna che pensa.","Pascal","Pensieri"],
+["Una vita senza ricerca non è degna di essere vissuta.","Socrate","Platone, Apologia"],
+["Una rondine non fa primavera.","Aristotele","Etica a Nicomaco, libro 1"],
+["Non si può entrare due volte nello stesso fiume.","Eraclito","riferito da Platone, Cratilo"],
+["Sapere di sapere ciò che si sa, e di non sapere ciò che non si sa: questo è sapere.","Confucio","Dialoghi, libro 2"],
+["Non fare agli altri ciò che non vuoi sia fatto a te.","Confucio","Dialoghi, libro 15"],
+["Un viaggio di mille miglia comincia con un passo.","Laozi","Tao Te Ching, 64"],
+["La fortuna aiuta gli audaci.","Virgilio","Eneide, libro 10"],
+["Sono un uomo: niente di ciò che è umano mi è estraneo.","Terenzio","Il punitore di se stesso"],
+["Se accanto alla biblioteca hai un giardino, non ti mancherà nulla.","Cicerone","Lettere agli amici, libro 9"],
+["Abbi il coraggio di usare la tua intelligenza.","Kant","Che cos’è l’Illuminismo?"],
+["Tutte le cose eccellenti sono tanto difficili quanto rare.","Spinoza","Etica, parte 5"],
+["Chi ha un perché per vivere sopporta quasi ogni come.","Nietzsche","Crepuscolo degli idoli"],
+["Godi, fanciullo mio; stato soave, stagion lieta è cotesta.","Leopardi","Il sabato del villaggio"]
+];
+const d=new Date();
+let i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%F.length;
+const $=id=>document.getElementById(id);
+function mostra(){
+$("frase").textContent="«"+F[i][0]+"»";
+$("autore").textContent="— "+F[i][1];
+$("fonte").textContent="Fonte: "+F[i][2];
+}
+$("altra").onclick=()=>{i=(i+1)%F.length;mostra()};
+$("wa").onclick=()=>{location.href="https://wa.me/?text="+encodeURIComponent("«"+F[i][0]+"» — "+F[i][1]+"\n"+location.href)};
+mostra();
+</script>
+</body>
+</html>
