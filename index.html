@@ -990,5 +990,107 @@ setTimeout(async()=>{
   form.addEventListener('submit',e=>{ e.preventDefault(); e.stopPropagation(); invia(); },true);
 })();
 </script>
+<script>
+(function(){
+  const form=document.getElementById('boxForm');
+  const input=document.getElementById('boxInput');
+  if(!form||!input) return;
+  document.querySelectorAll('div').forEach(d=>{
+    if(d.textContent.includes('Box pronto')||d.textContent.includes('non trovato')||d.textContent.includes('Cerco il collegamento')) d.remove();
+  });
+  const stato=document.createElement('div');
+  stato.style.cssText='padding:6px 14px;background:#17212b;color:#9fb3c8;font-size:13px;font-family:Arial';
+  form.parentNode.insertBefore(stato,form);
+  stato.textContent='⏳ Preparo il box...';
+  let db=null;
+  async function cercaTesti(){
+    let testi=[document.documentElement.innerHTML];
+    const srcs=[...document.querySelectorAll('script[src]')]
+      .map(s=>s.src).filter(u=>u.startsWith(location.origin));
+    for(const u of srcs){
+      try{ testi.push(await (await fetch(u)).text()); }catch(e){}
+    }
+    return testi.join('\n');
+  }
+  function caricaLibreria(){
+    return new Promise(ok=>{
+      if(window.supabase) return ok();
+      const s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.onload=ok; s.onerror=ok;
+      document.head.appendChild(s);
+    });
+  }
+  (async()=>{
+    const testo=await cercaTesti();
+    const url=(testo.match(/https:\/\/[a-z0-9]+\.supabase\.co/)||[])[0];
+    const key=(testo.match(/sb_publishable_[A-Za-z0-9_\-]+/)||testo.match(/eyJ[A-Za-z0-9_\-\.]{20,}/)||[])[0];
+    await caricaLibreria();
+    if(!url||!key||!window.supabase){
+      stato.textContent='⚠️ Manca ancora: '+(url?'':'indirizzo ')+(key?'':'chiave ')+(window.supabase?'':'libreria');
+      return;
+    }
+    db=window.supabase.createClient(url,key);
+    stato.textContent='✅ Box pronto: scrivi e premi invia';
+  })();
+  const codici=[[99,97,122,122,111],[109,101,114,100,97],[115,116,114,111,110,122],[112,117,116,116,97,110],[118,97,102,102,97,110,99,117,108,111],[98,97,115,116,97,114,100],[99,111,103,108,105,111,110],[109,105,110,99,104,105,97],[116,114,111,105,97],[112,111,114,99,111,100,105,111],[100,105,111,99,97,110,101],[100,105,111,112,111,114,99,111],[112,111,114,99,97,109,97,100,111,110,110,97],[102,97,110,99,117,108,111],[97,109,109,97,122,122,97,116,105],[115,117,105,99,105,100,97,116,105]];
+  const VIETATE=codici.map(c=>String.fromCharCode(...c))
+    .concat(['http','www','.com','telegram','whatsapp']);
+  function pulisci(t){
+    return t.toLowerCase()
+      .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/@/g,'a')
+      .replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
+  }
+  let inCorso=false;
+  async function invia(){
+    if(inCorso) return;
+    if(!db){ stato.textContent='⏳ Un attimo, il box si sta ancora preparando'; return; }
+    const testo=input.value.trim();
+    if(!testo){ stato.textContent='✏️ Scrivi prima un messaggio'; return; }
+    if(VIETATE.some(p=>pulisci(testo).includes(pulisci(p)))){
+      stato.textContent='🛡️ Bloccato dal moderatore automatico: si parla pulito 🙂'; return;
+    }
+    inCorso=true; stato.textContent='⏳ Invio in corso...';
+    try{
+      const {data}=await db.auth.getSession();
+      const io=data.session?data.session.user:null;
+      let nome, uid=null;
+      if(io){
+        nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
+        uid=io.id;
+      }else{
+        nome=localStorage.getItem('soprannome');
+        if(!nome){
+          nome=prompt('Scegli un soprannome per scrivere nel box:');
+          if(!nome||!nome.trim()){ stato.textContent='✏️ Serve un soprannome per scrivere'; inCorso=false; return; }
+          nome=nome.trim().slice(0,25);
+          localStorage.setItem('soprannome',nome);
+        }
+        nome=nome+' (ospite)';
+      }
+      const stanza=document.getElementById('boxTitle').textContent.replace('💬 ','');
+      const {error}=await db.from('comments').insert(
+        {body:testo,author_name:nome,user_id:uid,room:stanza});
+      if(error){ stato.textContent='⚠️ Errore: '+error.message; inCorso=false; return; }
+      input.value='';
+      stato.textContent='✅ Messaggio inviato!';
+      document.querySelector('#boxChips button.on')?.click();
+    }catch(err){
+      stato.textContent='⚠️ Errore: '+err.message;
+    }
+    inCorso=false;
+  }
+  window.addEventListener('click',e=>{
+    if(e.target.closest('#boxSend')){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); invia();
+    }
+  },true);
+  window.addEventListener('submit',e=>{
+    if(e.target.id==='boxForm'){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); invia();
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
