@@ -723,5 +723,15 @@ html.darkMode img,html.darkMode video{filter:invert(1) hue-rotate(180deg)}
   },true);
 })();
 </script>
+<script>
+setTimeout(async()=>{
+  try{
+    const {data}=await sb.auth.getSession();
+    alert(data.session
+      ? 'Sessione trovata: '+data.session.user.email
+      : 'Nessuna sessione: per Supabase non sei loggato su questa pagina');
+  }catch(err){ alert('Errore di controllo: '+err.message); }
+},2000);
+</script>
 </body>
 </html>
