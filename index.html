@@ -400,8 +400,7 @@ supabase.auth.onAuthStateChange(function(ev,session){
     const list = box.querySelector('#c-list');
     if (error) { list.innerHTML = '<p>Commenti non disponibili.</p>'; return; }
     list.innerHTML = data.length ? data.map(c =>
-      '<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)"><strong>' +
-      c.author_name.replace(/</g,'&lt;') + '</strong><br>' + c.body.replace(/</g,'&lt;') + '</div>').join('')
+      '<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)">< c.author_name.replace(/</g,'&lt;') + '</strong><br>' + c.body.replace(/</g,'&lt;') + '</div>').join('')
       : '<p style="text-align:center">Ancora nessun commento. Il primo può essere il tuo.</p>';
   }
   await load();
