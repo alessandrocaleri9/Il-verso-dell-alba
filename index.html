@@ -65,13 +65,6 @@ function mostra(){const i=mazzo[pos];$("frase").textContent="«"+F[i][0]+"»";$(
 $("altra").onclick=()=>{const ultima=mazzo[pos];pos++;if(pos>=mazzo.length){mazzo=mescola(F.map((_,k)=>k));if(mazzo[0]===ultima&&mazzo.length>1)[mazzo[0],mazzo[1]]=[mazzo[1],mazzo[0]];pos=0;}salva();mostra();};
 $("wa").onclick=()=>{const i=mazzo[pos];location.href="https://wa.me/?text="+encodeURIComponent("«"+F[i][0]+"» — "+F[i][1]+"\n"+location.href);};
 salva();mostra();
-$("frase").textContent="«"+F[i][0]+"»";
-$("autore").textContent="— "+F[i][1];
-$("fonte").textContent="Fonte: "+F[i][2];
-}
-$("altra").onclick=()=>{i=(i+1)%F.length;mostra()};
-$("wa").onclick=()=>{location.href="https://wa.me/?text="+encodeURIComponent("«"+F[i][0]+"» — "+F[i][1]+"\n"+location.href)};
-mostra();
 </script>
 </body>
 </html>
