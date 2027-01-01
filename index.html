@@ -418,5 +418,100 @@ supabase.auth.onAuthStateChange(function(ev,session){
   };
 })();
 </script>
+<style>
+#menuBtn{position:fixed;top:14px;left:14px;z-index:9999;width:46px;height:46px;border:0;border-radius:50%;background:#111;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#menuBox{position:fixed;top:0;left:-280px;z-index:9998;width:260px;height:100%;background:#fff;color:#111;padding:76px 18px 18px;box-shadow:4px 0 20px rgba(0,0,0,.2);transition:left .25s;font-family:Arial,sans-serif;overflow:auto}
+#menuBox.open{left:0}
+#menuBox h3{margin:18px 0 10px;font-size:20px}
+#menuBox h3:first-child{margin-top:0}
+#menuBox button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border:0;border-radius:12px;background:#f1f1f1;color:#111;font-size:16px;cursor:pointer}
+#menuBox button:active{background:#ddd}
+#menuPop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:18px;font-family:Arial,sans-serif}
+#menuPopCard{background:#fff;color:#111;max-width:480px;width:100%;max-height:80vh;overflow:auto;border-radius:18px;padding:20px}
+#menuPopCard button{padding:10px 16px;border:0;border-radius:999px;background:#111;color:#fff;cursor:pointer}
+.favItem{background:#f5f5f5;border-radius:12px;padding:12px;margin:10px 0}
+.favItem button{float:right;background:#e33!important;padding:5px 10px!important}
+html.darkMode{filter:invert(1) hue-rotate(180deg);background:#111}
+html.darkMode img,html.darkMode video{filter:invert(1) hue-rotate(180deg)}
+</style>
+
+<button id="menuBtn" aria-label="Apri menù">☰</button>
+<nav id="menuBox">
+  <h3>Menù</h3>
+  <button data-act="today">🏠 Frase del giorno</button>
+  <button data-act="save">❤️ Salva nei preferiti</button>
+  <button data-act="favs">⭐ I miei preferiti</button>
+  <button data-act="copy">📋 Copia la frase</button>
+  <button data-act="comments">💬 Vai ai commenti</button>
+  <button data-act="profile">👤 Il mio profilo</button>
+  <button data-act="theme">🌙 Tema scuro / chiaro</button>
+  <h3>Seguici</h3>
+  <button data-link="https://www.tiktok.com/@verso_dell_alba"><img src="https://cdn.simpleicons.org/tiktok/000000" width="20" height="20" style="vertical-align:-4px;margin-right:10px">TikTok</button>
+  <button data-link="https://www.instagram.com/caleri_ale"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="20" height="20" style="vertical-align:-4px;margin-right:10px">Instagram</button>
+</nav>
+<div id="menuPop"><div id="menuPopCard"></div></div>
+
+<script>
+(function(){
+  const btn=document.getElementById('menuBtn'), box=document.getElementById('menuBox');
+  const pop=document.getElementById('menuPop'), card=document.getElementById('menuPopCard');
+  if(localStorage.getItem('tema')==='scuro') document.documentElement.classList.add('darkMode');
+  btn.onclick=()=>box.classList.toggle('open');
+  document.addEventListener('click',e=>{
+    if(box.classList.contains('open') && !box.contains(e.target) && e.target!==btn) box.classList.remove('open');
+  });
+  function show(html){ card.innerHTML=html+'<p><button onclick="document.getElementById(\'menuPop\').style.display=\'none\'">Chiudi</button></p>'; pop.style.display='flex'; }
+  pop.onclick=e=>{ if(e.target===pop) pop.style.display='none'; };
+  function frase(){
+    const els=[...document.querySelectorAll('#phrase,#frase,#quote,.phrase,.frase,.quote,blockquote,h1,h2')];
+    const testi=els.map(e=>e.innerText.trim()).filter(t=>t.length>12 && t.length<400);
+    return testi.sort((a,b)=>b.length-a.length)[0] || document.title;
+  }
+  function profilo(){
+    for(const k of Object.keys(localStorage)){
+      if(k.includes('auth-token')){
+        try{ const u=JSON.parse(localStorage.getItem(k)).user;
+          if(u) return (u.user_metadata?.full_name||u.user_metadata?.name||'')+'<br>'+(u.email||'');
+        }catch(e){}
+      }
+    }
+    return 'Non sei loggato. Accedi dal sito per vedere il tuo profilo.';
+  }
+  box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+    if(b.dataset.link){ window.open(b.dataset.link,'_blank'); return; }
+    box.classList.remove('open');
+    const a=b.dataset.act;
+    if(a==='today') window.scrollTo({top:0,behavior:'smooth'});
+    if(a==='comments'){
+      const t=document.querySelector('textarea');
+      if(t){ t.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>t.focus(),600); }
+      else show('<h3>Commenti</h3><p>Scorri in fondo alla pagina per commentare.</p>');
+    }
+    if(a==='copy'){ await navigator.clipboard.writeText(frase()); show('<h3>Copiata ✅</h3><p>'+frase()+'</p>'); }
+    if(a==='save'){
+      const f=frase(), list=JSON.parse(localStorage.getItem('preferiti')||'[]');
+      if(!list.includes(f)) list.unshift(f);
+      localStorage.setItem('preferiti',JSON.stringify(list));
+      show('<h3>Salvata nei preferiti ❤️</h3><p>'+f+'</p>');
+    }
+    if(a==='favs'){
+      const list=JSON.parse(localStorage.getItem('preferiti')||'[]');
+      show('<h3>I miei preferiti ⭐</h3>'+(list.length
+        ? list.map((f,i)=>'<div class="favItem"><button data-fav="'+i+'">✕</button>'+f+'</div>').join('')
+        : '<p>Non hai ancora salvato nessuna frase.</p>'));
+      card.querySelectorAll('[data-fav]').forEach(x=>x.onclick=()=>{
+        list.splice(+x.dataset.fav,1);
+        localStorage.setItem('preferiti',JSON.stringify(list));
+        box.querySelector('[data-act="favs"]').click();
+      });
+    }
+    if(a==='profile') show('<h3>Il mio profilo 👤</h3><p>'+profilo()+'</p>');
+    if(a==='theme'){
+      const dark=document.documentElement.classList.toggle('darkMode');
+      localStorage.setItem('tema',dark?'scuro':'chiaro');
+    }
+  });
+})();
+</script>
 </body>
 </html>
