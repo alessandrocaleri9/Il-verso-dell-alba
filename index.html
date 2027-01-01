@@ -136,3 +136,20 @@ document.getElementById('btnInstalla').onclick = function() {
     margin: 22px auto 0 !important;
   }
 </style>
+<script>
+(function() {
+  document.title = 'Il Verso dell\'Alba 🌅 Una frase ogni mattina';
+  function meta(nome, contenuto, proprieta) {
+    var m = document.createElement('meta');
+    if (proprieta) m.setAttribute('property', nome);
+    else m.setAttribute('name', nome);
+    m.setAttribute('content', contenuto);
+    document.head.appendChild(m);
+  }
+  meta('description', 'Il Verso dell\'Alba: una frase, una poesia o un pensiero diverso ogni mattina, per iniziare la giornata con la luce giusta. Tocca e scopri la frase di oggi.');
+  meta('og:title', 'Il Verso dell\'Alba 🌅', true);
+  meta('og:description', 'Una frase ogni mattina, per iniziare la giornata con la luce giusta.', true);
+  meta('og:type', 'website', true);
+  meta('theme-color', '#f5a623');
+})();
+</script>
