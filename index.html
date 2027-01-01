@@ -268,3 +268,13 @@ document.getElementById('btnInstalla').onclick = function() {
   mostra();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var supabase = window.supabase.createClient(
+  'https://qzjismfqlauggxlldsoh.supabase.co',
+  'sb_publishable_TTe48T0TVX-YbeWd69F1fA_pleBCMhl'
+);
+console.log('Supabase collegato', supabase);
+</script>
+</body>
+</html>
