@@ -68,3 +68,38 @@ mostra();
 </script>
 </body>
 </html>
+<button id="btnInstalla" style="display:block;margin:24px auto;padding:14px 22px;font-size:17px;border:none;border-radius:30px;background:#f5a623;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">
+  📲 Metti Il Verso dell'Alba sul tuo telefono
+</button>
+
+<div id="finestraInstalla" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:18px;padding:26px;max-width:340px;width:100%;text-align:left;font-family:sans-serif;color:#222">
+    <h3 style="margin-top:0;text-align:center">🌅 Portaci con te</h3>
+    <div id="istruzioniInstalla" style="font-size:16px;line-height:1.7"></div>
+    <button onclick="document.getElementById('finestraInstalla').style.display='none'" style="display:block;margin:20px auto 0;padding:12px 28px;font-size:16px;border:none;border-radius:30px;background:#f5a623;color:#fff;cursor:pointer">
+      Ho capito
+    </button>
+  </div>
+</div>
+
+<script>
+document.getElementById('btnInstalla').onclick = function() {
+  var ua = navigator.userAgent;
+  var testo = '';
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    testo = '1. Tocca il pulsante <b>Condividi</b> in basso (il quadrato con la freccia in su) ⬆️<br>' +
+            '2. Scorri e tocca <b>Aggiungi alla schermata Home</b><br>' +
+            '3. Tocca <b>Aggiungi</b> in alto a destra<br><br>' +
+            'Fatto! Ogni mattina ci trovi sulla tua schermata, come un\'app. ☀️';
+  } else if (/Android/i.test(ua)) {
+    testo = '1. Tocca i <b>tre puntini</b> in alto a destra ⋮<br>' +
+            '2. Tocca <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)<br>' +
+            '3. Tocca <b>Aggiungi</b> per confermare<br><br>' +
+            'Fatto! Ogni mattina ci trovi sulla tua schermata, come un\'app. ☀️';
+  } else {
+    testo = 'Apri questo sito dal telefono e aggiungilo alla schermata Home: così ogni mattina la frase dell\'alba ti aspetta lì, come un\'app. ☀️';
+  }
+  document.getElementById('istruzioniInstalla').innerHTML = testo;
+  document.getElementById('finestraInstalla').style.display = 'flex';
+};
+</script>
