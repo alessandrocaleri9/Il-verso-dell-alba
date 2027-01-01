@@ -595,5 +595,98 @@ html.darkMode img,html.darkMode video{filter:invert(1) hue-rotate(180deg)}
   });
 })();
 </script>
+<style>
+#boxChat{position:fixed;inset:0;z-index:10002;display:none;flex-direction:column;background:#0e1621;color:#fff;font-family:Arial,sans-serif}
+#boxTop{display:flex;align-items:center;gap:10px;padding:14px;background:#17212b}
+#boxTop h3{margin:0;flex:1;font-size:18px}
+#boxTop button{border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#boxChips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#17212b}
+#boxChips button{flex:0 0 auto;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+#boxChips button.on{background:#2aabee;color:#fff;font-weight:bold}
+#boxMsgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px}
+.bolla{max-width:78%;background:#182533;border-radius:16px 16px 16px 4px;padding:10px 13px;align-self:flex-start}
+.bolla.mia{background:#2b5278;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.bolla b{color:#64b5f6;font-size:14px;display:block}
+.bolla span{font-size:16px;line-height:1.4;word-wrap:break-word}
+.bolla small{display:block;text-align:right;opacity:.6;font-size:11px;margin-top:4px}
+.bolla button{background:none;border:0;color:#ff8a80;cursor:pointer;font-size:12px;padding:0}
+#boxForm{display:flex;gap:8px;padding:12px;background:#17212b}
+#boxInput{flex:1;border:0;border-radius:999px;padding:13px 16px;font-size:16px;background:#242f3d;color:#fff}
+#boxSend{border:0;border-radius:50%;width:48px;height:48px;background:#2aabee;color:#fff;font-size:20px;cursor:pointer}
+</style>
+
+<div id="boxChat">
+  <div id="boxTop"><h3 id="boxTitle">💬 Box</h3><button id="boxClose">Chiudi ✕</button></div>
+  <div id="boxChips"></div>
+  <div id="boxMsgs"></div>
+  <form id="boxForm">
+    <input id="boxInput" placeholder="Scrivi un messaggio..." maxlength="300" autocomplete="off">
+    <button id="boxSend" type="submit">➤</button>
+  </form>
+</div>
+
+<script>
+(function(){
+  const STANZE=['🌅 Alba','💪 Motivazione','🌧️ Giornate no','❤️ Amore','🧠 Pensieri profondi'];
+  const VIETATE=['cazzo','merda','stronzo','puttana','vaffanculo','http://','https://','www.'];
+  const box=document.getElementById('menuBox'), wrap=document.getElementById('boxChat');
+  const chips=document.getElementById('boxChips'), msgs=document.getElementById('boxMsgs');
+  const input=document.getElementById('boxInput'), title=document.getElementById('boxTitle');
+  if(!box) return;
+  let stanza=STANZE[0], io=null;
+
+  const open=document.createElement('button');
+  open.textContent='💬 Box delle Stanze';
+  box.insertBefore(open, box.querySelectorAll('h3')[1]);
+  open.onclick=async()=>{
+    box.classList.remove('open'); wrap.style.display='flex';
+    const {data}=await sb.auth.getUser(); io=data.user;
+    carica();
+  };
+  document.getElementById('boxClose').onclick=()=>wrap.style.display='none';
+
+  STANZE.forEach((nome,i)=>{
+    const c=document.createElement('button');
+    c.textContent=nome; if(i===0)c.classList.add('on');
+    c.onclick=()=>{ stanza=nome;
+      chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===c));
+      carica();
+    };
+    chips.appendChild(c);
+  });
+
+  async function carica(){
+    title.textContent='💬 '+stanza;
+    const {data,error}=await sb.from('comments').select('*')
+      .eq('room',stanza).order('created_at',{ascending:true}).limit(100);
+    if(error){ msgs.innerHTML='<p>Errore: '+error.message+'</p>'; return; }
+    msgs.innerHTML=data.length?data.map(m=>{
+      const mia=io&&m.user_id===io.id;
+      const ora=new Date(m.created_at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+      return '<div class="bolla'+(mia?' mia':'')+'"><b>'+m.author_name.replace(/</g,'&lt;')+'</b>'+
+        '<span>'+m.body.replace(/</g,'&lt;')+'</span><small>'+ora+
+        (mia?' <button data-del="'+m.id+'">Cancella</button>':'')+'</small></div>';
+    }).join(''):'<p style="text-align:center;opacity:.7">Ancora nessun messaggio. Scrivi tu il primo!</p>';
+    msgs.scrollTop=msgs.scrollHeight;
+    msgs.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+      await sb.from('comments').delete().eq('id',b.dataset.del); carica();
+    });
+  }
+
+  document.getElementById('boxForm').onsubmit=async(e)=>{
+    e.preventDefault();
+    const testo=input.value.trim(); if(!testo) return;
+    if(!io){ alert('Accedi prima dal sito per scrivere nel box 🙂'); return; }
+    if(VIETATE.some(p=>testo.toLowerCase().includes(p))){
+      alert('Messaggio bloccato: niente parolacce o link nel box.'); return;
+    }
+    const nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
+    const {error}=await sb.from('comments').insert(
+      {body:testo,author_name:nome,user_id:io.id,room:stanza});
+    if(error){ alert('Errore: '+error.message); return; }
+    input.value=''; carica();
+  };
+})();
+</script>
 </body>
 </html>
