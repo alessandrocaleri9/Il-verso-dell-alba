@@ -355,5 +355,69 @@ supabase.auth.onAuthStateChange(function(ev,session){
 });
 })();
 </script>
+<script>
+(async () => {
+  const pick = n => { try { return Function('return typeof ' + n + '!=="undefined"?' + n + ':null')(); } catch(e){ return null; } };
+  const sb = ['sb','supabaseClient','client','supabase'].map(pick).find(x => x && x.auth && x.from);
+  if (!sb) { console.warn('Client Supabase non trovato'); return; }
+
+  const fraseEl = document.querySelector('#frase');
+  const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes("Un'altra frase"));
+  if (!fraseEl) return;
+
+  const { data: { session } } = await sb.auth.getSession();
+  const user = session?.user || null;
+
+  // --- Blocco frasi per i non registrati ---
+  if (!user && btn) {
+    btn.disabled = true;
+    btn.style.opacity = '.45';
+    const card = document.createElement('div');
+    card.style.cssText = 'margin:18px auto;max-width:520px;padding:18px;border:1px solid rgba(212,175,55,.5);border-radius:16px;text-align:center';
+    card.innerHTML = '<p style="margin:0 0 12px">Tutte le frasi sono per chi fa parte del Verso dell\'Alba.</p>' +
+      '<button id="gate-login" style="padding:10px 18px;border-radius:999px;border:0;cursor:pointer">Accedi o registrati gratis</button>';
+    btn.after(card);
+    card.querySelector('#gate-login').onclick = () => {
+      const loginBtn = [...document.querySelectorAll('button,a')].find(b => /accedi|account/i.test(b.textContent));
+      if (loginBtn) loginBtn.click();
+    };
+  }
+
+  // --- Commenti sotto la frase ---
+  const box = document.createElement('section');
+  box.style.cssText = 'margin:28px auto;max-width:620px;text-align:left';
+  box.innerHTML = '<h3 style="text-align:center">Commenti</h3><div id="c-list"></div>' +
+    (user
+      ? '<textarea id="c-text" rows="3" maxlength="500" placeholder="Lascia un pensiero su questa frase..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px"></textarea>' +
+        '<button id="c-send" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer">Pubblica commento</button>'
+      : '<p style="text-align:center">Accedi per lasciare un commento.</p>');
+  fraseEl.after(box);
+
+  const verseId = () => fraseEl.textContent.trim().slice(0, 200);
+  async function load() {
+    const { data, error } = await sb.from('comments').select('*')
+      .eq('verse_id', verseId()).order('created_at', { ascending: true });
+    const list = box.querySelector('#c-list');
+    if (error) { list.innerHTML = '<p>Commenti non disponibili.</p>'; return; }
+    list.innerHTML = data.length ? data.map(c =>
+      '<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)"><strong>' +
+      c.author_name.replace(/</g,'&lt;') + '</strong><br>' + c.body.replace(/</g,'&lt;') + '</div>').join('')
+      : '<p style="text-align:center">Ancora nessun commento. Il primo può essere il tuo.</p>';
+  }
+  await load();
+  new MutationObserver(load).observe(fraseEl, { childList: true, characterData: true, subtree: true });
+
+  const send = box.querySelector('#c-send');
+  if (send) send.onclick = async () => {
+    const text = box.querySelector('#c-text').value.trim();
+    if (!text) return;
+    const name = (user.user_metadata?.name || user.email.split('@')[0]);
+    const { error } = await sb.from('comments').insert({ verse_id: verseId(), author_name: name, body: text });
+    if (error) { alert('Errore: ' + error.message); return; }
+    box.querySelector('#c-text').value = '';
+    load();
+  };
+})();
+</script>
 </body>
 </html>
