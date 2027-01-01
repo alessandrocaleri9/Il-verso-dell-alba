@@ -513,5 +513,87 @@ html.darkMode img,html.darkMode video{filter:invert(1) hue-rotate(180deg)}
   });
 })();
 </script>
+<style>
+#stanze{position:fixed;inset:0;z-index:10001;display:none;flex-direction:column;background:linear-gradient(180deg,#2b1055,#1a1a2e);color:#fff;font-family:Arial,sans-serif}
+#stanzeTop{display:flex;align-items:center;gap:10px;padding:14px}
+#stanzeTop h3{margin:0;flex:1;font-size:20px}
+#stanzeTop button{border:0;border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+#stanzeChips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px}
+#stanzeChips button{flex:0 0 auto;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;cursor:pointer}
+#stanzeChips button.on{background:#f7c873;color:#1a1a2e;font-weight:bold}
+#stanzeFeed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;padding:0 16px 20px}
+.stanzaCard{scroll-snap-align:start;min-height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(255,255,255,.08);border-radius:24px;padding:28px;margin:14px 0}
+.stanzaCard p{font-family:Georgia,serif;font-size:27px;line-height:1.45;margin:0 0 14px}
+.stanzaCard small{opacity:.75;font-size:15px}
+.stanzaCard .row{margin-top:22px;display:flex;gap:10px}
+.stanzaCard .row button{border:0;border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.16);color:#fff;font-size:16px;cursor:pointer}
+</style>
+
+<div id="stanze">
+  <div id="stanzeTop"><h3>🏠 Le Stanze</h3><button id="stanzeClose">Chiudi ✕</button></div>
+  <div id="stanzeChips"></div>
+  <div id="stanzeFeed"></div>
+</div>
+
+<script>
+(function(){
+  const STANZE={
+    '🌅 Alba':[
+      ['Ogni alba è una pagina nuova: scrivila bene.','Verso dell\u2019Alba'],
+      ['Il sole sorge anche per chi ieri voleva mollare.','Verso dell\u2019Alba'],
+      ['Comincia piano, ma comincia.','Verso dell\u2019Alba']
+    ],
+    '💪 Motivazione':[
+      ['Non devi essere il più forte, devi solo non fermarti.','Verso dell\u2019Alba'],
+      ['La fatica di oggi è la forza di domani.','Verso dell\u2019Alba'],
+      ['Chi ci prova ha già vinto contro chi guarda.','Verso dell\u2019Alba']
+    ],
+    '🌧️ Giornate no':[
+      ['Anche la pioggia finisce, e lascia tutto più pulito.','Verso dell\u2019Alba'],
+      ['Va bene stare giù un giorno: non è stare giù per sempre.','Verso dell\u2019Alba'],
+      ['Respira. Domani è un\u2019altra alba.','Verso dell\u2019Alba']
+    ],
+    '❤️ Amore':[
+      ['Amare è guardare la stessa alba in due.','Verso dell\u2019Alba'],
+      ['Alcune persone sono casa, anche lontano.','Verso dell\u2019Alba'],
+      ['Il cuore riconosce prima degli occhi.','Verso dell\u2019Alba']
+    ],
+    '🧠 Pensieri profondi':[
+      ['Sono un uomo: nulla di ciò che è umano mi è estraneo.','Terenzio'],
+      ['Chi conosce se stesso non ha paura del buio.','Verso dell\u2019Alba'],
+      ['Il tempo non torna, ma insegna.','Verso dell\u2019Alba']
+    ]
+  };
+  const box=document.getElementById('menuBox'), wrap=document.getElementById('stanze');
+  const chips=document.getElementById('stanzeChips'), feed=document.getElementById('stanzeFeed');
+  if(!box) return;
+  const open=document.createElement('button');
+  open.textContent='🏠 Le Stanze';
+  box.insertBefore(open, box.querySelectorAll('h3')[1]);
+  open.onclick=()=>{ box.classList.remove('open'); wrap.style.display='flex'; };
+  document.getElementById('stanzeClose').onclick=()=>wrap.style.display='none';
+
+  function mostra(nome){
+    chips.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c.textContent===nome));
+    feed.innerHTML=STANZE[nome].map(([f,a])=>
+      '<div class="stanzaCard"><p>'+f+'</p><small>— '+a+'</small>'+
+      '<div class="row"><button data-like>❤️</button><button data-copy>Copia</button></div></div>'
+    ).join('')+'<div class="stanzaCard"><p>Hai una frase per questa stanza?</p><small>Proponila dal menù: se ci piace, la pubblichiamo con il tuo nome.</small></div>';
+    feed.scrollTop=0;
+    feed.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+      await navigator.clipboard.writeText(b.closest('.stanzaCard').querySelector('p').innerText);
+      b.textContent='Copiata ✅';
+    });
+    feed.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{ b.textContent='❤️ Piaciuta'; });
+  }
+  Object.keys(STANZE).forEach((nome,i)=>{
+    const c=document.createElement('button');
+    c.textContent=nome;
+    c.onclick=()=>mostra(nome);
+    chips.appendChild(c);
+    if(i===0) mostra(nome);
+  });
+})();
+</script>
 </body>
 </html>
