@@ -153,3 +153,31 @@ document.getElementById('btnInstalla').onclick = function() {
   meta('theme-color', '#f5a623');
 })();
 </script>
+<script>
+(function() {
+  var c = document.createElement('canvas');
+  c.width = 180; c.height = 180;
+  var x = c.getContext('2d');
+  var g = x.createLinearGradient(0, 0, 0, 180);
+  g.addColorStop(0, '#2b1055');
+  g.addColorStop(0.55, '#7597de');
+  g.addColorStop(1, '#f5a623');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 180, 180);
+  x.fillStyle = '#ffd76e';
+  x.beginPath();
+  x.arc(90, 118, 42, Math.PI, 0);
+  x.fill();
+  x.fillStyle = '#1a1a2e';
+  x.fillRect(0, 118, 180, 62);
+  x.fillStyle = '#f5a623';
+  x.fillRect(0, 116, 180, 4);
+  var url = c.toDataURL('image/png');
+  ['icon', 'apple-touch-icon'].forEach(function(rel) {
+    var l = document.createElement('link');
+    l.rel = rel;
+    l.href = url;
+    document.head.appendChild(l);
+  });
+})();
+</script>
