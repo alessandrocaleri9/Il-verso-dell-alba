@@ -103,3 +103,16 @@ document.getElementById('btnInstalla').onclick = function() {
   document.getElementById('finestraInstalla').style.display = 'flex';
 };
 </script>
+<script>
+(function() {
+  var oggi = new Date();
+  var testo = oggi.toLocaleDateString('it-IT', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  testo = testo.charAt(0).toUpperCase() + testo.slice(1);
+  var div = document.createElement('div');
+  div.textContent = '🌅 ' + testo;
+  div.style.cssText = 'text-align:center;font-family:sans-serif;font-size:15px;letter-spacing:1px;opacity:.75;padding:18px 10px 0';
+  document.body.insertBefore(div, document.body.firstChild);
+})();
+</script>
