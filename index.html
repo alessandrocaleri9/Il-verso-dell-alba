@@ -54,10 +54,17 @@ const F=[
 ["Chi ha un perché per vivere sopporta quasi ogni come.","Nietzsche","Crepuscolo degli idoli"],
 ["Godi, fanciullo mio; stato soave, stagion lieta è cotesta.","Leopardi","Il sabato del villaggio"]
 ];
-const d=new Date();
-let i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%F.length;
 const $=id=>document.getElementById(id);
-function mostra(){
+function mescola(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+let mazzo=null,pos=0;
+try{mazzo=JSON.parse(localStorage.getItem("mazzo"));pos=parseInt(localStorage.getItem("pos"))||0;}catch(e){}
+if(!Array.isArray(mazzo)||mazzo.length!==F.length){mazzo=mescola(F.map((_,k)=>k));pos=0;}
+if(pos<0||pos>=mazzo.length)pos=0;
+function salva(){try{localStorage.setItem("mazzo",JSON.stringify(mazzo));localStorage.setItem("pos",pos);}catch(e){}}
+function mostra(){const i=mazzo[pos];$("frase").textContent="«"+F[i][0]+"»";$("autore").textContent="— "+F[i][1];$("fonte").textContent="Fonte: "+F[i][2];}
+$("altra").onclick=()=>{const ultima=mazzo[pos];pos++;if(pos>=mazzo.length){mazzo=mescola(F.map((_,k)=>k));if(mazzo[0]===ultima&&mazzo.length>1)[mazzo[0],mazzo[1]]=[mazzo[1],mazzo[0]];pos=0;}salva();mostra();};
+$("wa").onclick=()=>{const i=mazzo[pos];location.href="https://wa.me/?text="+encodeURIComponent("«"+F[i][0]+"» — "+F[i][1]+"\n"+location.href);};
+salva();mostra();
 $("frase").textContent="«"+F[i][0]+"»";
 $("autore").textContent="— "+F[i][1];
 $("fonte").textContent="Fonte: "+F[i][2];
