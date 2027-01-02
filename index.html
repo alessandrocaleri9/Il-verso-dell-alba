@@ -361,5 +361,145 @@ db.auth.onAuthStateChange(function(ev,session){
 });
 })();
 </script>
+  <!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Verso dell’Alba</title>
+<meta name="description" content="Una frase diversa ogni mattina.">
+<meta property="og:title" content="Il Verso dell’Alba 🌅">
+<meta property="og:description" content="Una frase diversa ogni mattina.">
+<style>
+body{margin:0;padding:20px 14px 100px;background:#17110b;color:#e9dcc0;font-family:Georgia,serif;text-align:center}
+main{max-width:520px;margin:auto}h1{color:#c9a86a;font-size:1.4rem}
+.carta{border:1px solid #9c7c47;background:#231a10;border-radius:8px;padding:18px;margin:12px 0}
+button,input,select{font:inherit;color:inherit;background:#231a10;border:1px solid #9c7c47;border-radius:6px;padding:10px;margin:4px}
+input,select{width:100%;box-sizing:border-box;margin:5px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#17110b;border-top:1px solid #9c7c47;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;font-size:.75rem;margin:0;padding:10px 0}nav .on{background:#9c7c47;color:#fff}
+#chat{height:50vh;overflow:auto;text-align:left}#chat div{margin:8px 0;overflow-wrap:anywhere}#chat button{font-size:.7rem;padding:2px 6px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>🌅 Il Verso dell’Alba</h1>
+<section id="oggi"><p id="data"></p><div class="carta" id="frase"></div>
+<button id="altra">Un’altra frase</button></section>
+<section id="emozioni" hidden><p>Come ti senti?</p><div id="stanze"></div><div id="stanza"></div></section>
+<section id="messaggi" hidden><p id="avviso"></p><div class="carta" id="chat"></div>
+<input id="testo" maxlength="300" placeholder="Scrivi un messaggio"><button id="invia">Invia</button></section>
+<section id="preferite" hidden><h2>I tuoi preferiti</h2><div id="lista"></div></section>
+<section id="profilo" hidden>
+<div class="carta" id="accesso"><h2>Accedi</h2><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (almeno 6 caratteri)"><button id="entra">Accedi</button><button id="registra">Registrati</button></div>
+<div class="carta" id="dati" hidden><h2>Il mio profilo</h2><input id="nome" maxlength="30" placeholder="Nome visibile in chat"><label>Data di nascita (facoltativa)<input id="nascita" type="date"></label>
+<select id="sesso"><option value="">Sesso (facoltativo)</option><option>Donna</option><option>Uomo</option><option>Altro</option></select><button id="salvap">Salva</button><button id="esci">Esci</button></div>
+<p id="msg"></p>
+<details class="carta"><summary>Metti il sito sul telefono</summary><p>iPhone: Condividi, poi “Aggiungi alla schermata Home”.</p><p>Android: menu ⋮, poi “Aggiungi a schermata Home”.</p></details>
+<details class="carta"><summary>Usa la frase come sfondo</summary><p>Fai uno screenshot, apri la foto e scegli “Imposta come sfondo”.</p></details>
+<details class="carta"><summary>Privacy</summary><p>Email, profilo, preferiti e messaggi sono salvati su Supabase. Data di nascita e sesso li vedi solo tu nel sito. I messaggi in chat li leggono tutti gli iscritti.</p></details>
+</section></main>
+<nav></nav>
+<script data-goatcounter="https://ilversodellalba.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const F=[
+["Tutto il resto è degli altri, solo il tempo è nostro.","Seneca","Lettere a Lucilio, 1"],
+["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca","Lettere a Lucilio, 104"],
+["Il modo migliore di difendersi è non diventare come chi ti offende.","Marco Aurelio","Pensieri, libro 6"],
+["Basta discutere su come deve essere un uomo buono: siilo.","Marco Aurelio","Pensieri, libro 10"],
+["Non sono le cose a turbarci, ma i giudizi che diamo sulle cose.","Epitteto","Manuale, 5"],
+["Alcune cose dipendono da noi, altre no.","Epitteto","Manuale, 1"],
+["Cogli l’attimo, fidandoti il meno possibile del domani.","Orazio","Odi, libro 1"],
+["Chi ha cominciato è già a metà dell’opera.","Orazio","Epistole, libro 1"],
+["Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.","Dante","Inferno, canto 26"],
+["Non ragioniam di lor, ma guarda e passa.","Dante","Inferno, canto 3"],
+["E quindi uscimmo a riveder le stelle.","Dante","Inferno, canto 34"],
+["Perder tempo a chi più sa più spiace.","Dante","Purgatorio, canto 3"],
+["Chi vuol esser lieto, sia: di doman non c’è certezza.","Lorenzo de’ Medici","Canzona di Bacco"],
+["Il cuore ha le sue ragioni, che la ragione non conosce.","Pascal","Pensieri"],
+["L’uomo è solo una canna, la più debole della natura, ma è una canna che pensa.","Pascal","Pensieri"],
+["Una vita senza ricerca non è degna di essere vissuta.","Socrate","Platone, Apologia"],
+["Una rondine non fa primavera.","Aristotele","Etica a Nicomaco, libro 1"],
+["Non si può entrare due volte nello stesso fiume.","Eraclito","riferito da Platone, Cratilo"],
+["Sapere di sapere ciò che si sa, e di non sapere ciò che non si sa: questo è sapere.","Confucio","Dialoghi, libro 2"],
+["Non fare agli altri ciò che non vuoi sia fatto a te.","Confucio","Dialoghi, libro 15"],
+["Un viaggio di mille miglia comincia con un passo.","Laozi","Tao Te Ching, 64"],
+["La fortuna aiuta gli audaci.","Virgilio","Eneide, libro 10"],
+["Sono un uomo: niente di ciò che è umano mi è estraneo.","Terenzio","Il punitore di se stesso"],
+["Se accanto alla biblioteca hai un giardino, non ti mancherà nulla.","Cicerone","Lettere agli amici, libro 9"],
+["Abbi il coraggio di usare la tua intelligenza.","Kant","Che cos’è l’Illuminismo?"],
+["Tutte le cose eccellenti sono tanto difficili quanto rare.","Spinoza","Etica, parte 5"],
+["Chi ha un perché per vivere sopporta quasi ogni come.","Nietzsche","Crepuscolo degli idoli"],
+["Godi, fanciullo mio; stato soave, stagion lieta è cotesta.","Leopardi","Il sabato del villaggio"]
+];
+const $=id=>document.getElementById(id);
+const db=window.supabase&&supabase.createClient('https://qzjismfqlauggxlldsoh.supabase.co','sb_publishable_TTe48T0TVX-YbeWd69F1fA_pleBCMhl');
+const leggi=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const scrivi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let utente=null,extra=0;
+const chiave=f=>'«'+f[0]+'» (— '+f[1]+')';
+function el(tag,testo,dove,click){const e=document.createElement(tag);e.textContent=testo;if(click)e.onclick=click;dove.appendChild(e);return e}
+function carta(f,dove){
+ el('p','«'+f[0]+'»',dove).style.fontSize='1.4rem';el('p','— '+f[1],dove);el('small','Fonte: '+f[2],dove);el('br','',dove);
+ const t=chiave(f),b=el('button',leggi('preferite',[]).includes(t)?'♥ Salvata':'♡ Salva',dove,()=>{preferito(t);b.textContent=leggi('preferite',[]).includes(t)?'♥ Salvata':'♡ Salva'});
+ el('button','WhatsApp',dove,()=>condividi(t));
+}
+const condividi=t=>location.href='https://wa.me/?text='+encodeURIComponent(t+'\n'+location.href.split('#')[0]);
+async function preferito(t){
+ let v=leggi('preferite',[]);const c=v.includes(t);
+ if(utente){const q=db.from('favorites');const r=c?await q.delete().eq('user_id',utente.id).eq('verse_id',t):await q.insert({user_id:utente.id,verse_id:t});if(r.error){$('msg').textContent=r.error.message;return alert('Non salvata, riprova.')}}
+ v=leggi('preferite',[]).filter(x=>x!==t);if(!c)v.push(t);scrivi('preferite',v);oggi();
+}
+function oggi(){
+ const d=new Date();$('data').textContent=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+ const g=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);
+ $('frase').textContent='';carta(F[(g+extra)%F.length],$('frase'));
+}
+function preferiti(){
+ const l=$('lista'),v=leggi('preferite',[]);l.textContent=v.length?'':'Nessuna frase salvata.';
+ v.forEach(t=>{const c=el('div',t,l);c.className='carta';el('br','',c);el('button','WhatsApp',c,()=>condividi(t));el('button','Togli',c,async()=>{await preferito(t);preferiti()})});
+}
+const E={'😟 In ansia':[4,5,0,20],'😢 Triste':[26,10,2],'💪 Serve coraggio':[1,7,21,24],'😊 Felice':[6,12,27,23],'🤔 Pensieroso':[13,14,15,18]};
+Object.keys(E).forEach(n=>el('button',n,$('stanze'),()=>{const s=$('stanza');s.textContent='';E[n].forEach(i=>{const c=el('div','',s);c.className='carta';carta(F[i],c)})}));
+const voci={oggi:'🌅 Oggi',emozioni:'💛 Stanze',messaggi:'💬 Chat',preferite:'♥ Preferiti',profilo:'👤 Profilo'};
+let pagina='oggi';
+for(const k in voci)el('button',voci[k],document.querySelector('nav'),()=>vai(k)).id='n_'+k;
+function vai(k){pagina=k;for(const p in voci){$(p).hidden=p!==k;$('n_'+p).className=p===k?'on':''}if(k==='oggi')oggi();if(k==='preferite')preferiti();if(k==='messaggi')chat()}
+async function chat(){
+ $('avviso').textContent=utente?'Sii gentile. Niente parolacce o bestemmie.':'Per usare la chat accedi dal Profilo.';
+ $('chat').hidden=$('testo').hidden=$('invia').hidden=!utente;if(!utente)return;
+ const r=await db.from('messaggi').select('*').order('id',{ascending:false}).limit(50);
+ if(r.error)return $('avviso').textContent='Chat non disponibile.';
+ const no=leggi('bloccati',[]),c=$('chat');c.textContent='';
+ r.data.reverse().filter(m=>!no.includes(m.user_id)).forEach(m=>{const d=el('div','',c);el('b',m.nome+': ',d);el('span',m.testo+' ',d);
+ if(m.user_id===utente.id)el('button','Elimina',d,async()=>{await db.from('messaggi').delete().eq('id',m.id);chat()});
+ else{el('button','Segnala',d,async()=>{const x=await db.from('segnalazioni').insert({messaggio_id:m.id,testo:m.testo,autore:m.user_id});alert(x.error?'Non inviata.':'Segnalato.')});
+ el('button','Blocca',d,()=>{scrivi('bloccati',[...no,m.user_id]);chat()})}});
+ c.scrollTop=c.scrollHeight;
+}
+$('invia').onclick=async()=>{const t=$('testo').value.trim();if(!t)return;
+ const r=await db.from('messaggi').insert({testo:t,nome:$('nome').value.trim()||'Anonimo'});
+ if(r.error)return alert(r.error.message.includes('vietate')?'Parole non permesse.':'Messaggio non inviato.');
+ $('testo').value='';chat()};
+setInterval(()=>{if(pagina==='messaggi'&&!document.hidden&&utente)chat()},8000);
+async function login(m){if(!db)return $('msg').textContent='Servizio non disponibile.';
+ const r=await db.auth[m]({email:$('email').value.trim(),password:$('pass').value});
+ $('msg').textContent=r.error?r.error.message:r.data.session?'Benvenuto!':'Controlla la tua email per confermare.'}
+$('entra').onclick=()=>login('signInWithPassword');$('registra').onclick=()=>login('signUp');
+$('salvap').onclick=async()=>{const r=await db.from('profili').upsert({user_id:utente.id,nome:$('nome').value.trim(),nascita:$('nascita').value||null,sesso:$('sesso').value});$('msg').textContent=r.error?(r.error.message.includes('vietate')?'Nome non permesso.':'Non salvato.'):'Salvato.'};
+$('esci').onclick=async()=>{await db.auth.signOut();scrivi('preferite',[]);scrivi('proprietario','');['nome','nascita','sesso','pass'].forEach(i=>$(i).value='')};
+async function carica(){
+ const id=utente.id,prima=leggi('proprietario','');
+ const p=await db.from('profili').select('*').eq('user_id',id).maybeSingle();
+ ['nome','nascita','sesso'].forEach(k=>$(k).value=p.data?.[k]||'');
+ const r=await db.from('favorites').select('verse_id').eq('user_id',id);if(r.error)return;
+ const remote=r.data.map(x=>x.verse_id),loc=prima&&prima!==id?[]:leggi('preferite',[]);
+ const su=prima===id?[]:loc.filter(t=>!remote.includes(t));
+ if(su.length&&(await db.from('favorites').insert(su.map(t=>({user_id:id,verse_id:t})))).error)return;
+ scrivi('preferite',[...new Set([...remote,...su])]);scrivi('proprietario',id);vai(pagina);
+}
+if(db)db.auth.onAuthStateChange((e,s)=>{const nuovo=s?.user||null,cambia=nuovo?.id!==utente?.id;utente=nuovo;$('accesso').hidden=!!utente;$('dati').hidden=!utente;if(cambia&&utente)setTimeout(carica,0);if(cambia)setTimeout(()=>vai(pagina),0)});
+$('altra').onclick=()=>{extra++;oggi()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pagina==='oggi'){extra=0;oggi()}});
+vai('oggi');
+</script></body></html>
+
 </body>
 </html>
