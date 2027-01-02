@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Frase del Giorno</title>
+<title>Il Verso dell’Alba 🌅 Una frase ogni mattina</title>
+<meta name="description" content="Il Verso dell’Alba: una frase, una poesia o un pensiero diverso ogni mattina.">
+<meta property="og:title" content="Il Verso dell’Alba 🌅">
+<meta property="og:description" content="Il Verso dell’Alba: una frase, una poesia o un pensiero diverso ogni mattina.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5a623">
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#17110b;color:#e9dcc0;font-family:Georgia,serif;text-align:center}
 main{margin:20px;padding:36px 22px;max-width:520px;border:3px double #9c7c47;background:#231a10;box-shadow:0 0 40px #000 inset}
@@ -16,7 +21,7 @@ button{font-family:Georgia,serif;font-size:1rem;margin:8px 4px;padding:12px 18px
 </head>
 <body>
 <main>
-<h1>La Frase del Giorno</h1>
+<h1>Il Verso dell’Alba</h1>
 <p id="frase"></p>
 <p id="autore"></p>
 <p id="fonte"></p>
@@ -62,12 +67,16 @@ if(!Array.isArray(mazzo)||mazzo.length!==F.length){mazzo=mescola(F.map((_,k)=>k)
 if(pos<0||pos>=mazzo.length)pos=0;
 function salva(){try{localStorage.setItem("mazzo",JSON.stringify(mazzo));localStorage.setItem("pos",pos);}catch(e){}}
 function mostra(){const i=mazzo[pos];$("frase").textContent="«"+F[i][0]+"»";$("autore").textContent="— "+F[i][1];$("fonte").textContent="Fonte: "+F[i][2];}
-$("altra").onclick=()=>{const ultima=mazzo[pos];pos++;if(pos>=mazzo.length){mazzo=mescola(F.map((_,k)=>k));if(mazzo[0]===ultima&&mazzo.length>1)[mazzo[0],mazzo[1]]=[mazzo[1],mazzo[0]];pos=0;}salva();mostra();};
+function avanti(){const ultima=mazzo[pos];pos++;if(pos>=mazzo.length){mazzo=mescola(F.map((_,k)=>k));if(mazzo[0]===ultima&&mazzo.length>1)[mazzo[0],mazzo[1]]=[mazzo[1],mazzo[0]];pos=0;}salva();mostra();}
+$("altra").onclick=avanti;
 $("wa").onclick=()=>{const i=mazzo[pos];location.href="https://wa.me/?text="+encodeURIComponent("«"+F[i][0]+"» — "+F[i][1]+"\n"+location.href);};
-salva();mostra();
+function nuovoGiorno(){
+const oggi=new Date().toDateString();let ieri=null;
+try{ieri=localStorage.getItem("giorno");localStorage.setItem("giorno",oggi);}catch(e){}
+if(ieri&&ieri!==oggi)avanti();}
+salva();mostra();nuovoGiorno();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){nuovoGiorno();const d=document.querySelector(".data-oggi");if(d)d.textContent="🌅 "+new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});document.body.click();}});
 </script>
-</body>
-</html>
 <button id="btnInstalla" style="display:block;margin:24px auto;padding:14px 22px;font-size:17px;border:none;border-radius:30px;background:#f5a623;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">
   📲 Metti Il Verso dell'Alba sul tuo telefono
 </button>
@@ -111,6 +120,7 @@ document.getElementById('btnInstalla').onclick = function() {
   });
   testo = testo.charAt(0).toUpperCase() + testo.slice(1);
   var div = document.createElement('div');
+  div.className = 'data-oggi';
   div.textContent = '🌅 ' + testo;
   div.style.cssText = 'text-align:center;font-family:sans-serif;font-size:15px;letter-spacing:1px;opacity:.75;padding:18px 10px 0';
   document.body.insertBefore(div, document.body.firstChild);
@@ -125,7 +135,7 @@ document.getElementById('btnInstalla').onclick = function() {
     padding: 10px 14px 40px !important;
     box-sizing: border-box !important;
   }
-  body > div {
+  #extra, .data-oggi {
     width: 100% !important;
     max-width: 560px !important;
     box-sizing: border-box !important;
@@ -136,23 +146,6 @@ document.getElementById('btnInstalla').onclick = function() {
     margin: 22px auto 0 !important;
   }
 </style>
-<script>
-(function() {
-  document.title = 'Il Verso dell\'Alba 🌅 Una frase ogni mattina';
-  function meta(nome, contenuto, proprieta) {
-    var m = document.createElement('meta');
-    if (proprieta) m.setAttribute('property', nome);
-    else m.setAttribute('name', nome);
-    m.setAttribute('content', contenuto);
-    document.head.appendChild(m);
-  }
-  meta('description', 'Il Verso dell\'Alba: una frase, una poesia o un pensiero diverso ogni mattina, per iniziare la giornata con la luce giusta. Tocca e scopri la frase di oggi.');
-  meta('og:title', 'Il Verso dell\'Alba 🌅', true);
-  meta('og:description', 'Una frase ogni mattina, per iniziare la giornata con la luce giusta.', true);
-  meta('og:type', 'website', true);
-  meta('theme-color', '#f5a623');
-})();
-</script>
 <script>
 (function() {
   var c = document.createElement('canvas');
@@ -270,11 +263,10 @@ document.getElementById('btnInstalla').onclick = function() {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var supabase = window.supabase.createClient(
+var db = window.supabase.createClient(
   'https://qzjismfqlauggxlldsoh.supabase.co',
   'sb_publishable_TTe48T0TVX-YbeWd69F1fA_pleBCMhl'
 );
-console.log('Supabase collegato', supabase);
 </script>
 <script>
 (function(){
@@ -295,8 +287,11 @@ box.innerHTML='<div style="background:#fff8ec;padding:22px;border-radius:12px;wi
 +'<p id="lgMsg" style="margin:10px 0 0;font-size:.9rem"></p></div>';
 document.body.appendChild(box);
 var msg=box.querySelector('#lgMsg');
-var utente=null, ultimoSync=null;
+var utente=null, inCorso=null;
 function locali(){try{return JSON.parse(localStorage.getItem('preferite'))||[]}catch(e){return[]}}
+function leggiK(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function scriviK(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function base(){try{return JSON.parse(leggiK('sincronizzate'))||[]}catch(e){return[]}}
 function salvaLocali(v){try{localStorage.setItem('preferite',JSON.stringify(v))}catch(e){}}
 btn.onclick=function(){box.style.display='flex'};
 box.querySelector('#lgClose').onclick=function(){box.style.display='none'};
@@ -304,792 +299,66 @@ box.onclick=function(e){if(e.target===box)box.style.display='none'};
 function credenziali(){return{email:box.querySelector('#lgEmail').value.trim(),password:box.querySelector('#lgPass').value}}
 box.querySelector('#lgIn').onclick=async function(){
  var c=credenziali(); msg.textContent='Un attimo...';
- var r=await supabase.auth.signInWithPassword(c);
+ var r=await db.auth.signInWithPassword(c);
  msg.textContent=r.error?('Errore: '+r.error.message):'Bentornato!';
  if(!r.error)setTimeout(function(){box.style.display='none'},700);
 };
 box.querySelector('#lgUp').onclick=async function(){
  var c=credenziali(); msg.textContent='Un attimo...';
- var r=await supabase.auth.signUp(c);
+ var r=await db.auth.signUp(c);
  msg.textContent=r.error?('Errore: '+r.error.message):'Account creato, sei dentro!';
  if(!r.error)setTimeout(function(){box.style.display='none'},900);
 };
 box.querySelector('#lgOut').onclick=async function(){
- await supabase.auth.signOut();
- msg.textContent='Sei uscito. Le preferite restano sul telefono.';
+ msg.textContent='Un attimo...';
+ if(inCorso)await inCorso;
+ if(!await sincronizza()){msg.textContent='Non riesco a salvare le preferite online. Controlla la connessione e riprova.';return;}
+ var r=await db.auth.signOut();
+ if(r.error){msg.textContent='Errore: '+r.error.message;return;}
+ salvaLocali([]);scriviK('sincronizzate','[]');scriviK('proprietario','');
+ document.body.click();
+ msg.textContent='Sei uscito. Le preferite restano nel tuo account.';
 };
-async function sincronizza(){
- if(!utente)return;
- var r=await supabase.from('favorites').select('verse_id').eq('user_id',utente.id);
- if(r.error)return;
- var remote=r.data.map(function(x){return x.verse_id});
- var loc=locali();
- var unite=loc.slice();
- remote.forEach(function(t){if(unite.indexOf(t)===-1)unite.push(t)});
- var daCaricare=unite.filter(function(t){return remote.indexOf(t)===-1});
- if(daCaricare.length){
-  await supabase.from('favorites').insert(daCaricare.map(function(t){return{user_id:utente.id,verse_id:t}}));
- }
- ultimoSync=unite.slice();
- if(unite.length!==loc.length){salvaLocali(unite);location.reload();}
+function sincronizza(){
+ if(!utente)return Promise.resolve(false);
+ if(!inCorso)inCorso=unisci(utente.id).catch(function(){return false}).finally(function(){inCorso=null});
+ return inCorso;
 }
-setInterval(async function(){
- if(!utente||!ultimoSync)return;
- var loc=locali();
- if(JSON.stringify(loc)===JSON.stringify(ultimoSync))return;
- var aggiunte=loc.filter(function(t){return ultimoSync.indexOf(t)===-1});
- var tolte=ultimoSync.filter(function(t){return loc.indexOf(t)===-1});
- if(aggiunte.length)await supabase.from('favorites').insert(aggiunte.map(function(t){return{user_id:utente.id,verse_id:t}}));
- for(var i=0;i<tolte.length;i++){
-  await supabase.from('favorites').delete().eq('user_id',utente.id).eq('verse_id',tolte[i]);
+async function unisci(id){
+ var prima=leggiK('proprietario');
+ if(prima&&prima!==id){salvaLocali([]);scriviK('sincronizzate','[]');}
+ scriviK('proprietario',id);
+ var r=await db.from('favorites').select('verse_id').eq('user_id',id);
+ if(r.error)return false;
+ var remote=r.data.map(function(x){return x.verse_id}), loc=locali(), b=base();
+ var unite=Array.from(new Set(loc.concat(remote))).filter(function(t){
+  return b.indexOf(t)===-1||(loc.indexOf(t)>-1&&remote.indexOf(t)>-1);
+ });
+ var su=unite.filter(function(t){return remote.indexOf(t)===-1});
+ var giu=remote.filter(function(t){return unite.indexOf(t)===-1});
+ if(su.length&&(await db.from('favorites').insert(su.map(function(t){return{user_id:id,verse_id:t}}))).error)return false;
+ for(var i=0;i<giu.length;i++){
+  if((await db.from('favorites').delete().eq('user_id',id).eq('verse_id',giu[i])).error)return false;
  }
- ultimoSync=loc.slice();
+ // tiene conto dei tocchi fatti mentre si sincronizzava
+ var ora=locali();
+ var finali=unite.filter(function(t){return loc.indexOf(t)===-1||ora.indexOf(t)>-1}).concat(ora.filter(function(t){return loc.indexOf(t)===-1}));
+ salvaLocali(finali);scriviK('sincronizzate',JSON.stringify(unite));
+ document.body.click();
+ return true;
+}
+setInterval(function(){
+ if(utente&&JSON.stringify(locali().slice().sort())!==JSON.stringify(base().slice().sort()))sincronizza();
 },3000);
-supabase.auth.onAuthStateChange(function(ev,session){
+document.addEventListener('visibilitychange',function(){if(!document.hidden)sincronizza()});
+db.auth.onAuthStateChange(function(ev,session){
  utente=session?session.user:null;
  btn.textContent=utente?'Il mio account':'Accedi';
  box.querySelector('#lgOut').style.display=utente?'block':'none';
  box.querySelector('#lgIn').style.display=utente?'none':'block';
  box.querySelector('#lgUp').style.display=utente?'none':'block';
- if(utente)sincronizza();
+ if(utente)setTimeout(sincronizza,0);
 });
-})();
-</script>
-<script>
-(async () => {
-  const pick = n => { try { return Function('return typeof ' + n + '!=="undefined"?' + n + ':null')(); } catch(e){ return null; } };
-  const sb = ['sb','supabaseClient','client','supabase'].map(pick).find(x => x && x.auth && x.from);
-  if (!sb) { console.warn('Client Supabase non trovato'); return; }
-
-  const fraseEl = document.querySelector('#frase');
-  const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes("Un'altra frase"));
-  if (!fraseEl) return;
-
-  const { data: { session } } = await sb.auth.getSession();
-  const user = session?.user || null;
-
-  // --- Blocco frasi per i non registrati ---
-  if (!user && btn) {
-    btn.disabled = true;
-    btn.style.opacity = '.45';
-    const card = document.createElement('div');
-    card.style.cssText = 'margin:18px auto;max-width:520px;padding:18px;border:1px solid rgba(212,175,55,.5);border-radius:16px;text-align:center';
-    card.innerHTML = '<p style="margin:0 0 12px">Tutte le frasi sono per chi fa parte del Verso dell\'Alba.</p>' +
-      '<button id="gate-login" style="padding:10px 18px;border-radius:999px;border:0;cursor:pointer">Accedi o registrati gratis</button>';
-    btn.after(card);
-    card.querySelector('#gate-login').onclick = () => {
-      const loginBtn = [...document.querySelectorAll('button,a')].find(b => /accedi|account/i.test(b.textContent));
-      if (loginBtn) loginBtn.click();
-    };
-  }
-
-  // --- Commenti sotto la frase ---
-  const box = document.createElement('section');
-  box.style.cssText = 'margin:28px auto;max-width:620px;text-align:left';
-  box.innerHTML = '<h3 style="text-align:center">Commenti</h3><div id="c-list"></div>' +
-    (user
-      ? '<textarea id="c-text" rows="3" maxlength="500" placeholder="Lascia un pensiero su questa frase..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px"></textarea>' +
-        '<button id="c-send" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer">Pubblica commento</button>'
-      : '<p style="text-align:center">Accedi per lasciare un commento.</p>');
-  fraseEl.after(box);
-
-  const verseId = () => fraseEl.textContent.trim().slice(0, 200);
-  async function load() {
-    const { data, error } = await sb.from('comments').select('*')
-      .eq('verse_id', verseId()).order('created_at', { ascending: true });
-    const list = box.querySelector('#c-list');
-    if (error) { list.innerHTML = '<p>Commenti non disponibili.</p>'; return; }
-    list.innerHTML = data.length ? data.map(c =>
-      '<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)">< c.author_name.replace(/</g,'&lt;') + '</strong><br>' + c.body.replace(/</g,'&lt;') + '</div>').join('')
-      : '<p style="text-align:center">Ancora nessun commento. Il primo può essere il tuo.</p>';
-  }
-  await load();
-  new MutationObserver(load).observe(fraseEl, { childList: true, characterData: true, subtree: true });
-
-  const send = box.querySelector('#c-send');
-  if (send) send.onclick = async () => {
-    const text = box.querySelector('#c-text').value.trim();
-    if (!text) return;
-    const name = (user.user_metadata?.name || user.email.split('@')[0]);
-    const { error } = await sb.from('comments').insert({ verse_id: verseId(), author_name: name, body: text });
-    if (error) { alert('Errore: ' + error.message); return; }
-    box.querySelector('#c-text').value = '';
-    load();
-  };
-})();
-</script>
-<style>
-#menuBtn{position:fixed;top:14px;left:14px;z-index:9999;width:46px;height:46px;border:0;border-radius:50%;background:#111;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#menuBox{position:fixed;top:0;left:-280px;z-index:9998;width:260px;height:100%;background:#fff;color:#111;padding:76px 18px 18px;box-shadow:4px 0 20px rgba(0,0,0,.2);transition:left .25s;font-family:Arial,sans-serif;overflow:auto}
-#menuBox.open{left:0}
-#menuBox h3{margin:18px 0 10px;font-size:20px}
-#menuBox h3:first-child{margin-top:0}
-#menuBox button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border:0;border-radius:12px;background:#f1f1f1;color:#111;font-size:16px;cursor:pointer}
-#menuBox button:active{background:#ddd}
-#menuPop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:18px;font-family:Arial,sans-serif}
-#menuPopCard{background:#fff;color:#111;max-width:480px;width:100%;max-height:80vh;overflow:auto;border-radius:18px;padding:20px}
-#menuPopCard button{padding:10px 16px;border:0;border-radius:999px;background:#111;color:#fff;cursor:pointer}
-.favItem{background:#f5f5f5;border-radius:12px;padding:12px;margin:10px 0}
-.favItem button{float:right;background:#e33!important;padding:5px 10px!important}
-html.darkMode{filter:invert(1) hue-rotate(180deg);background:#111}
-html.darkMode img,html.darkMode video{filter:invert(1) hue-rotate(180deg)}
-</style>
-
-<button id="menuBtn" aria-label="Apri menù">☰</button>
-<nav id="menuBox">
-  <h3>Menù</h3>
-  <button data-act="today">🏠 Frase del giorno</button>
-  <button data-act="save">❤️ Salva nei preferiti</button>
-  <button data-act="favs">⭐ I miei preferiti</button>
-  <button data-act="copy">📋 Copia la frase</button>
-  <button data-act="comments">💬 Vai ai commenti</button>
-  <button data-act="profile">👤 Il mio profilo</button>
-  <button data-act="theme">🌙 Tema scuro / chiaro</button>
-  <h3>Seguici</h3>
-  <button data-link="https://www.tiktok.com/@verso_dell_alba"><img src="https://cdn.simpleicons.org/tiktok/000000" width="20" height="20" style="vertical-align:-4px;margin-right:10px">TikTok</button>
-  <button data-link="https://www.instagram.com/caleri_ale"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="20" height="20" style="vertical-align:-4px;margin-right:10px">Instagram</button>
-</nav>
-<div id="menuPop"><div id="menuPopCard"></div></div>
-
-<script>
-(function(){
-  const btn=document.getElementById('menuBtn'), box=document.getElementById('menuBox');
-  const pop=document.getElementById('menuPop'), card=document.getElementById('menuPopCard');
-  if(localStorage.getItem('tema')==='scuro') document.documentElement.classList.add('darkMode');
-  btn.onclick=()=>box.classList.toggle('open');
-  document.addEventListener('click',e=>{
-    if(box.classList.contains('open') && !box.contains(e.target) && e.target!==btn) box.classList.remove('open');
-  });
-  function show(html){ card.innerHTML=html+'<p><button onclick="document.getElementById(\'menuPop\').style.display=\'none\'">Chiudi</button></p>'; pop.style.display='flex'; }
-  pop.onclick=e=>{ if(e.target===pop) pop.style.display='none'; };
-  function frase(){
-    const els=[...document.querySelectorAll('#phrase,#frase,#quote,.phrase,.frase,.quote,blockquote,h1,h2')];
-    const testi=els.map(e=>e.innerText.trim()).filter(t=>t.length>12 && t.length<400);
-    return testi.sort((a,b)=>b.length-a.length)[0] || document.title;
-  }
-  function profilo(){
-    for(const k of Object.keys(localStorage)){
-      if(k.includes('auth-token')){
-        try{ const u=JSON.parse(localStorage.getItem(k)).user;
-          if(u) return (u.user_metadata?.full_name||u.user_metadata?.name||'')+'<br>'+(u.email||'');
-        }catch(e){}
-      }
-    }
-    return 'Non sei loggato. Accedi dal sito per vedere il tuo profilo.';
-  }
-  box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
-    if(b.dataset.link){ window.open(b.dataset.link,'_blank'); return; }
-    box.classList.remove('open');
-    const a=b.dataset.act;
-    if(a==='today') window.scrollTo({top:0,behavior:'smooth'});
-    if(a==='comments'){
-      const t=document.querySelector('textarea');
-      if(t){ t.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>t.focus(),600); }
-      else show('<h3>Commenti</h3><p>Scorri in fondo alla pagina per commentare.</p>');
-    }
-    if(a==='copy'){ await navigator.clipboard.writeText(frase()); show('<h3>Copiata ✅</h3><p>'+frase()+'</p>'); }
-    if(a==='save'){
-      const f=frase(), list=JSON.parse(localStorage.getItem('preferiti')||'[]');
-      if(!list.includes(f)) list.unshift(f);
-      localStorage.setItem('preferiti',JSON.stringify(list));
-      show('<h3>Salvata nei preferiti ❤️</h3><p>'+f+'</p>');
-    }
-    if(a==='favs'){
-      const list=JSON.parse(localStorage.getItem('preferiti')||'[]');
-      show('<h3>I miei preferiti ⭐</h3>'+(list.length
-        ? list.map((f,i)=>'<div class="favItem"><button data-fav="'+i+'">✕</button>'+f+'</div>').join('')
-        : '<p>Non hai ancora salvato nessuna frase.</p>'));
-      card.querySelectorAll('[data-fav]').forEach(x=>x.onclick=()=>{
-        list.splice(+x.dataset.fav,1);
-        localStorage.setItem('preferiti',JSON.stringify(list));
-        box.querySelector('[data-act="favs"]').click();
-      });
-    }
-    if(a==='profile') show('<h3>Il mio profilo 👤</h3><p>'+profilo()+'</p>');
-    if(a==='theme'){
-      const dark=document.documentElement.classList.toggle('darkMode');
-      localStorage.setItem('tema',dark?'scuro':'chiaro');
-    }
-  });
-})();
-</script>
-<style>
-#stanze{position:fixed;inset:0;z-index:10001;display:none;flex-direction:column;background:linear-gradient(180deg,#2b1055,#1a1a2e);color:#fff;font-family:Arial,sans-serif}
-#stanzeTop{display:flex;align-items:center;gap:10px;padding:14px}
-#stanzeTop h3{margin:0;flex:1;font-size:20px}
-#stanzeTop button{border:0;border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
-#stanzeChips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px}
-#stanzeChips button{flex:0 0 auto;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;cursor:pointer}
-#stanzeChips button.on{background:#f7c873;color:#1a1a2e;font-weight:bold}
-#stanzeFeed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;padding:0 16px 20px}
-.stanzaCard{scroll-snap-align:start;min-height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(255,255,255,.08);border-radius:24px;padding:28px;margin:14px 0}
-.stanzaCard p{font-family:Georgia,serif;font-size:27px;line-height:1.45;margin:0 0 14px}
-.stanzaCard small{opacity:.75;font-size:15px}
-.stanzaCard .row{margin-top:22px;display:flex;gap:10px}
-.stanzaCard .row button{border:0;border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.16);color:#fff;font-size:16px;cursor:pointer}
-</style>
-
-<div id="stanze">
-  <div id="stanzeTop"><h3>🏠 Le Stanze</h3><button id="stanzeClose">Chiudi ✕</button></div>
-  <div id="stanzeChips"></div>
-  <div id="stanzeFeed"></div>
-</div>
-
-<script>
-(function(){
-  const STANZE={
-    '🌅 Alba':[
-      ['Ogni alba è una pagina nuova: scrivila bene.','Verso dell\u2019Alba'],
-      ['Il sole sorge anche per chi ieri voleva mollare.','Verso dell\u2019Alba'],
-      ['Comincia piano, ma comincia.','Verso dell\u2019Alba']
-    ],
-    '💪 Motivazione':[
-      ['Non devi essere il più forte, devi solo non fermarti.','Verso dell\u2019Alba'],
-      ['La fatica di oggi è la forza di domani.','Verso dell\u2019Alba'],
-      ['Chi ci prova ha già vinto contro chi guarda.','Verso dell\u2019Alba']
-    ],
-    '🌧️ Giornate no':[
-      ['Anche la pioggia finisce, e lascia tutto più pulito.','Verso dell\u2019Alba'],
-      ['Va bene stare giù un giorno: non è stare giù per sempre.','Verso dell\u2019Alba'],
-      ['Respira. Domani è un\u2019altra alba.','Verso dell\u2019Alba']
-    ],
-    '❤️ Amore':[
-      ['Amare è guardare la stessa alba in due.','Verso dell\u2019Alba'],
-      ['Alcune persone sono casa, anche lontano.','Verso dell\u2019Alba'],
-      ['Il cuore riconosce prima degli occhi.','Verso dell\u2019Alba']
-    ],
-    '🧠 Pensieri profondi':[
-      ['Sono un uomo: nulla di ciò che è umano mi è estraneo.','Terenzio'],
-      ['Chi conosce se stesso non ha paura del buio.','Verso dell\u2019Alba'],
-      ['Il tempo non torna, ma insegna.','Verso dell\u2019Alba']
-    ]
-  };
-  const box=document.getElementById('menuBox'), wrap=document.getElementById('stanze');
-  const chips=document.getElementById('stanzeChips'), feed=document.getElementById('stanzeFeed');
-  if(!box) return;
-  const open=document.createElement('button');
-  open.textContent='🏠 Le Stanze';
-  box.insertBefore(open, box.querySelectorAll('h3')[1]);
-  open.onclick=()=>{ box.classList.remove('open'); wrap.style.display='flex'; };
-  document.getElementById('stanzeClose').onclick=()=>wrap.style.display='none';
-
-  function mostra(nome){
-    chips.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c.textContent===nome));
-    feed.innerHTML=STANZE[nome].map(([f,a])=>
-      '<div class="stanzaCard"><p>'+f+'</p><small>— '+a+'</small>'+
-      '<div class="row"><button data-like>❤️</button><button data-copy>Copia</button></div></div>'
-    ).join('')+'<div class="stanzaCard"><p>Hai una frase per questa stanza?</p><small>Proponila dal menù: se ci piace, la pubblichiamo con il tuo nome.</small></div>';
-    feed.scrollTop=0;
-    feed.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
-      await navigator.clipboard.writeText(b.closest('.stanzaCard').querySelector('p').innerText);
-      b.textContent='Copiata ✅';
-    });
-    feed.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{ b.textContent='❤️ Piaciuta'; });
-  }
-  Object.keys(STANZE).forEach((nome,i)=>{
-    const c=document.createElement('button');
-    c.textContent=nome;
-    c.onclick=()=>mostra(nome);
-    chips.appendChild(c);
-    if(i===0) mostra(nome);
-  });
-})();
-</script>
-<style>
-#boxChat{position:fixed;inset:0;z-index:10002;display:none;flex-direction:column;background:#0e1621;color:#fff;font-family:Arial,sans-serif}
-#boxTop{display:flex;align-items:center;gap:10px;padding:14px;background:#17212b}
-#boxTop h3{margin:0;flex:1;font-size:18px}
-#boxTop button{border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
-#boxChips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#17212b}
-#boxChips button{flex:0 0 auto;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
-#boxChips button.on{background:#2aabee;color:#fff;font-weight:bold}
-#boxMsgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px}
-.bolla{max-width:78%;background:#182533;border-radius:16px 16px 16px 4px;padding:10px 13px;align-self:flex-start}
-.bolla.mia{background:#2b5278;border-radius:16px 16px 4px 16px;align-self:flex-end}
-.bolla b{color:#64b5f6;font-size:14px;display:block}
-.bolla span{font-size:16px;line-height:1.4;word-wrap:break-word}
-.bolla small{display:block;text-align:right;opacity:.6;font-size:11px;margin-top:4px}
-.bolla button{background:none;border:0;color:#ff8a80;cursor:pointer;font-size:12px;padding:0}
-#boxForm{display:flex;gap:8px;padding:12px;background:#17212b}
-#boxInput{flex:1;border:0;border-radius:999px;padding:13px 16px;font-size:16px;background:#242f3d;color:#fff}
-#boxSend{border:0;border-radius:50%;width:48px;height:48px;background:#2aabee;color:#fff;font-size:20px;cursor:pointer}
-</style>
-
-<div id="boxChat">
-  <div id="boxTop"><h3 id="boxTitle">💬 Box</h3><button id="boxClose">Chiudi ✕</button></div>
-  <div id="boxChips"></div>
-  <div id="boxMsgs"></div>
-  <form id="boxForm">
-    <input id="boxInput" placeholder="Scrivi un messaggio..." maxlength="300" autocomplete="off">
-    <button id="boxSend" type="submit">➤</button>
-  </form>
-</div>
-
-<script>
-(function(){
-  const STANZE=['🌅 Alba','💪 Motivazione','🌧️ Giornate no','❤️ Amore','🧠 Pensieri profondi'];
-  const VIETATE=['cazzo','merda','stronzo','puttana','vaffanculo','http://','https://','www.'];
-  const box=document.getElementById('menuBox'), wrap=document.getElementById('boxChat');
-  const chips=document.getElementById('boxChips'), msgs=document.getElementById('boxMsgs');
-  const input=document.getElementById('boxInput'), title=document.getElementById('boxTitle');
-  if(!box) return;
-  let stanza=STANZE[0], io=null;
-
-  const open=document.createElement('button');
-  open.textContent='💬 Box delle Stanze';
-  box.insertBefore(open, box.querySelectorAll('h3')[1]);
-  open.onclick=async()=>{
-    box.classList.remove('open'); wrap.style.display='flex';
-    const {data}=await sb.auth.getUser(); io=data.user;
-    carica();
-  };
-  document.getElementById('boxClose').onclick=()=>wrap.style.display='none';
-
-  STANZE.forEach((nome,i)=>{
-    const c=document.createElement('button');
-    c.textContent=nome; if(i===0)c.classList.add('on');
-    c.onclick=()=>{ stanza=nome;
-      chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===c));
-      carica();
-    };
-    chips.appendChild(c);
-  });
-
-  async function carica(){
-    title.textContent='💬 '+stanza;
-    const {data,error}=await sb.from('comments').select('*')
-      .eq('room',stanza).order('created_at',{ascending:true}).limit(100);
-    if(error){ msgs.innerHTML='<p>Errore: '+error.message+'</p>'; return; }
-    msgs.innerHTML=data.length?data.map(m=>{
-      const mia=io&&m.user_id===io.id;
-      const ora=new Date(m.created_at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-      return '<div class="bolla'+(mia?' mia':'')+'"><b>'+m.author_name.replace(/</g,'&lt;')+'</b>'+
-        '<span>'+m.body.replace(/</g,'&lt;')+'</span><small>'+ora+
-        (mia?' <button data-del="'+m.id+'">Cancella</button>':'')+'</small></div>';
-    }).join(''):'<p style="text-align:center;opacity:.7">Ancora nessun messaggio. Scrivi tu il primo!</p>';
-    msgs.scrollTop=msgs.scrollHeight;
-    msgs.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
-      await sb.from('comments').delete().eq('id',b.dataset.del); carica();
-    });
-  }
-
-  document.getElementById('boxForm').onsubmit=async(e)=>{
-    e.preventDefault();
-    const testo=input.value.trim(); if(!testo) return;
-    if(!io){ alert('Accedi prima dal sito per scrivere nel box 🙂'); return; }
-    if(VIETATE.some(p=>testo.toLowerCase().includes(p))){
-      alert('Messaggio bloccato: niente parolacce o link nel box.'); return;
-    }
-    const nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
-    const {error}=await sb.from('comments').insert(
-      {body:testo,author_name:nome,user_id:io.id,room:stanza});
-    if(error){ alert('Errore: '+error.message); return; }
-    input.value=''; carica();
-  };
-})();
-</script>
-<script>
-(function(){
-  const form=document.getElementById('boxForm');
-  const input=document.getElementById('boxInput');
-  if(!form) return;
-  const codici=[[99,97,122,122,111],[109,101,114,100,97],[115,116,114,111,110,122],[112,117,116,116,97,110],[118,97,102,102,97,110,99,117,108,111],[98,97,115,116,97,114,100],[99,111,103,108,105,111,110],[109,105,110,99,104,105,97],[116,114,111,105,97],[112,111,114,99,111,100,105,111],[100,105,111,99,97,110,101],[100,105,111,112,111,114,99,111],[112,111,114,99,97,109,97,100,111,110,110,97],[102,97,110,99,117,108,111],[97,109,109,97,122,122,97,116,105],[115,117,105,99,105,100,97,116,105]];
-  const VIETATE=codici.map(c=>String.fromCharCode(...c))
-    .concat(['http','www','.com','.it/','telegram','whatsapp','instagram.com']);
-  function pulisci(t){
-    return t.toLowerCase()
-      .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/@/g,'a')
-      .replace(/[^a-z]/g,'')
-      .replace(/(.)\1+/g,'$1');
-  }
-  form.addEventListener('submit',async(e)=>{
-    const testo=input.value.trim();
-    if(!testo) return;
-    const {data}=await sb.auth.getSession();
-    const io=data.session?data.session.user:null;
-    if(!io) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    const pulito=pulisci(testo);
-    if(VIETATE.some(p=>pulito.includes(pulisci(p)))){
-      alert('Messaggio bloccato dal moderatore automatico: nel box si parla pulito 🙂'); return;
-    }
-    const stanza=document.getElementById('boxTitle').textContent.replace('💬 ','');
-    const nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
-    const {error}=await sb.from('comments').insert(
-      {body:testo,author_name:nome,user_id:io.id,room:stanza});
-    if(error){ alert('Errore: '+error.message); return; }
-    input.value='';
-    document.querySelector('#boxChips button.on')?.click();
-  },true);
-})();
-</script>
-<script>
-setTimeout(async()=>{
-  try{
-    const {data}=await sb.auth.getSession();
-    alert(data.session
-      ? 'Sessione trovata: '+data.session.user.email
-      : 'Nessuna sessione: per Supabase non sei loggato su questa pagina');
-  }catch(err){ alert('Errore di controllo: '+err.message); }
-},2000);
-</script>
-<script>
-(function(){
-  const codici=[[99,97,122,122,111],[109,101,114,100,97],[115,116,114,111,110,122],[112,117,116,116,97,110],[118,97,102,102,97,110,99,117,108,111],[98,97,115,116,97,114,100],[99,111,103,108,105,111,110],[109,105,110,99,104,105,97],[116,114,111,105,97],[112,111,114,99,111,100,105,111],[100,105,111,99,97,110,101],[100,105,111,112,111,114,99,111],[112,111,114,99,97,109,97,100,111,110,110,97],[102,97,110,99,117,108,111],[97,109,109,97,122,122,97,116,105],[115,117,105,99,105,100,97,116,105]];
-  const VIETATE=codici.map(c=>String.fromCharCode(...c))
-    .concat(['http','www','.com','telegram','whatsapp']);
-  function pulisci(t){
-    return t.toLowerCase()
-      .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/@/g,'a')
-      .replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
-  }
-  window.addEventListener('submit',async(e)=>{
-    if(e.target.id!=='boxForm') return;
-    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    const input=document.getElementById('boxInput');
-    const testo=input.value.trim(); if(!testo) return;
-    const pulito=pulisci(testo);
-    if(VIETATE.some(p=>pulito.includes(pulisci(p)))){
-      alert('Messaggio bloccato dal moderatore automatico: nel box si parla pulito 🙂'); return;
-    }
-    const {data}=await sb.auth.getSession();
-    const io=data.session?data.session.user:null;
-    let nome, uid=null;
-    if(io){
-      nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
-      uid=io.id;
-    }else{
-      nome=localStorage.getItem('soprannome');
-      if(!nome){
-        nome=prompt('Scegli un soprannome per scrivere nel box:');
-        if(!nome||!nome.trim()) return;
-        nome=nome.trim().slice(0,25);
-        localStorage.setItem('soprannome',nome);
-      }
-      nome=nome+' (ospite)';
-    }
-    const stanza=document.getElementById('boxTitle').textContent.replace('💬 ','');
-    const {error}=await sb.from('comments').insert(
-      {body:testo,author_name:nome,user_id:uid,room:stanza});
-    if(error){ alert('Errore: '+error.message); return; }
-    input.value='';
-    document.querySelector('#boxChips button.on')?.click();
-  },true);
-})();
-</script>
-<script>
-(function(){
-  const veroAlert=window.alert;
-  window.alert=function(m){
-    if(String(m).includes('Sessione')||String(m).includes('Errore di controllo')) return;
-    veroAlert(m);
-  };
-  const html=document.documentElement.innerHTML;
-  const url=(html.match(/https:\/\/[a-z0-9]+\.supabase\.co/)||[])[0];
-  const key=(html.match(/eyJ[A-Za-z0-9_\-\.]+/)||[])[0];
-  if(!url||!key||!window.supabase) return;
-  const db=window.supabase.createClient(url,key);
-  const codici=[[99,97,122,122,111],[109,101,114,100,97],[115,116,114,111,110,122],[112,117,116,116,97,110],[118,97,102,102,97,110,99,117,108,111],[98,97,115,116,97,114,100],[99,111,103,108,105,111,110],[109,105,110,99,104,105,97],[116,114,111,105,97],[112,111,114,99,111,100,105,111],[100,105,111,99,97,110,101],[100,105,111,112,111,114,99,111],[112,111,114,99,97,109,97,100,111,110,110,97],[102,97,110,99,117,108,111],[97,109,109,97,122,122,97,116,105],[115,117,105,99,105,100,97,116,105]];
-  const VIETATE=codici.map(c=>String.fromCharCode(...c))
-    .concat(['http','www','.com','telegram','whatsapp']);
-  function pulisci(t){
-    return t.toLowerCase()
-      .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/@/g,'a')
-      .replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
-  }
-  window.addEventListener('submit',async(e)=>{
-    if(e.target.id!=='boxForm') return;
-    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    const input=document.getElementById('boxInput');
-    const testo=input.value.trim(); if(!testo) return;
-    if(VIETATE.some(p=>pulisci(testo).includes(pulisci(p)))){
-      veroAlert('Messaggio bloccato dal moderatore automatico: nel box si parla pulito 🙂'); return;
-    }
-    const {data}=await db.auth.getSession();
-    const io=data.session?data.session.user:null;
-    let nome, uid=null;
-    if(io){
-      nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
-      uid=io.id;
-    }else{
-      nome=localStorage.getItem('soprannome');
-      if(!nome){
-        nome=prompt('Scegli un soprannome per scrivere nel box:');
-        if(!nome||!nome.trim()) return;
-        nome=nome.trim().slice(0,25);
-        localStorage.setItem('soprannome',nome);
-      }
-      nome=nome+' (ospite)';
-    }
-    const stanza=document.getElementById('boxTitle').textContent.replace('💬 ','');
-    const {error}=await db.from('comments').insert(
-      {body:testo,author_name:nome,user_id:uid,room:stanza});
-    if(error){ veroAlert('Errore: '+error.message); return; }
-    input.value='';
-    document.querySelector('#boxChips button.on')?.click();
-  },true);
-})();
-</script>
-<script>
-(function(){
-  const html=document.documentElement.innerHTML;
-  const url=(html.match(/https:\/\/[a-z0-9]+\.supabase\.co/)||[])[0];
-  const key=(html.match(/eyJ[A-Za-z0-9_\-\.]+/)||[])[0];
-  const form=document.getElementById('boxForm');
-  const input=document.getElementById('boxInput');
-  const send=document.getElementById('boxSend');
-  if(!form||!input||!send) return;
-  const stato=document.createElement('div');
-  stato.style.cssText='padding:6px 14px;background:#17212b;color:#9fb3c8;font-size:13px;font-family:Arial';
-  form.parentNode.insertBefore(stato,form);
-  if(!url||!key||!window.supabase){
-    stato.textContent='⚠️ Collegamento a Supabase non trovato nella pagina';
-    return;
-  }
-  const db=window.supabase.createClient(url,key);
-  stato.textContent='✅ Box pronto: scrivi e premi invia';
-  const codici=[[99,97,122,122,111],[109,101,114,100,97],[115,116,114,111,110,122],[112,117,116,116,97,110],[118,97,102,102,97,110,99,117,108,111],[98,97,115,116,97,114,100],[99,111,103,108,105,111,110],[109,105,110,99,104,105,97],[116,114,111,105,97],[112,111,114,99,111,100,105,111],[100,105,111,99,97,110,101],[100,105,111,112,111,114,99,111],[112,111,114,99,97,109,97,100,111,110,110,97],[102,97,110,99,117,108,111],[97,109,109,97,122,122,97,116,105],[115,117,105,99,105,100,97,116,105]];
-  const VIETATE=codici.map(c=>String.fromCharCode(...c))
-    .concat(['http','www','.com','telegram','whatsapp']);
-  function pulisci(t){
-    return t.toLowerCase()
-      .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/@/g,'a')
-      .replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
-  }
-  let inCorso=false;
-  async function invia(){
-    if(inCorso) return;
-    const testo=input.value.trim();
-    if(!testo){ stato.textContent='✏️ Scrivi prima un messaggio'; return; }
-    if(VIETATE.some(p=>pulisci(testo).includes(pulisci(p)))){
-      stato.textContent='🛡️ Bloccato dal moderatore automatico: si parla pulito 🙂'; return;
-    }
-    inCorso=true; stato.textContent='⏳ Invio in corso...';
-    try{
-      const {data}=await db.auth.getSession();
-      const io=data.session?data.session.user:null;
-      let nome, uid=null;
-      if(io){
-        nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
-        uid=io.id;
-      }else{
-        nome=localStorage.getItem('soprannome');
-        if(!nome){
-          nome=prompt('Scegli un soprannome per scrivere nel box:');
-          if(!nome||!nome.trim()){ stato.textContent='✏️ Serve un soprannome per scrivere'; inCorso=false; return; }
-          nome=nome.trim().slice(0,25);
-          localStorage.setItem('soprannome',nome);
-        }
-        nome=nome+' (ospite)';
-      }
-      const stanza=document.getElementById('boxTitle').textContent.replace('💬 ','');
-      const {error}=await db.from('comments').insert(
-        {body:testo,author_name:nome,user_id:uid,room:stanza});
-      if(error){ stato.textContent='⚠️ Errore: '+error.message; inCorso=false; return; }
-      input.value='';
-      stato.textContent='✅ Messaggio inviato!';
-      document.querySelector('#boxChips button.on')?.click();
-    }catch(err){
-      stato.textContent='⚠️ Errore: '+err.message;
-    }
-    inCorso=false;
-  }
-  send.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); invia(); },true);
-  form.addEventListener('submit',e=>{ e.preventDefault(); e.stopPropagation(); invia(); },true);
-})();
-</script>
-<script>
-(function(){
-  const form=document.getElementById('boxForm');
-  const input=document.getElementById('boxInput');
-  const send=document.getElementById('boxSend');
-  if(!form||!input||!send) return;
-  const stato=document.createElement('div');
-  stato.style.cssText='padding:6px 14px;background:#17212b;color:#9fb3c8;font-size:13px;font-family:Arial';
-  form.parentNode.insertBefore(stato,form);
-  stato.textContent='⏳ Cerco il collegamento a Supabase...';
-  let db=null;
-  async function cercaTesti(){
-    let testi=[document.documentElement.innerHTML];
-    const srcs=[...document.querySelectorAll('script[src]')]
-      .map(s=>s.src).filter(u=>u.startsWith(location.origin));
-    for(const u of srcs){
-      try{ testi.push(await (await fetch(u)).text()); }catch(e){}
-    }
-    return testi.join('\n');
-  }
-  function caricaLibreria(){
-    return new Promise(ok=>{
-      if(window.supabase) return ok();
-      const s=document.createElement('script');
-      s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-      s.onload=ok; s.onerror=ok;
-      document.head.appendChild(s);
-    });
-  }
-  (async()=>{
-    const testo=await cercaTesti();
-    const url=(testo.match(/https:\/\/[a-z0-9]+\.supabase\.co/)||[])[0];
-    const key=(testo.match(/eyJ[A-Za-z0-9_\-\.]{20,}/)||[])[0];
-    await caricaLibreria();
-    if(!url||!key||!window.supabase){
-      stato.textContent='⚠️ Ancora non trovato: url '+(url?'ok':'manca')+', chiave '+(key?'ok':'manca')+', libreria '+(window.supabase?'ok':'manca');
-      return;
-    }
-    db=window.supabase.createClient(url,key);
-    stato.textContent='✅ Box pronto: scrivi e premi invia';
-  })();
-  const codici=[[99,97,122,122,111],[109,101,114,100,97],[115,116,114,111,110,122],[112,117,116,116,97,110],[118,97,102,102,97,110,99,117,108,111],[98,97,115,116,97,114,100],[99,111,103,108,105,111,110],[109,105,110,99,104,105,97],[116,114,111,105,97],[112,111,114,99,111,100,105,111],[100,105,111,99,97,110,101],[100,105,111,112,111,114,99,111],[112,111,114,99,97,109,97,100,111,110,110,97],[102,97,110,99,117,108,111],[97,109,109,97,122,122,97,116,105],[115,117,105,99,105,100,97,116,105]];
-  const VIETATE=codici.map(c=>String.fromCharCode(...c))
-    .concat(['http','www','.com','telegram','whatsapp']);
-  function pulisci(t){
-    return t.toLowerCase()
-      .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/@/g,'a')
-      .replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
-  }
-  let inCorso=false;
-  async function invia(){
-    if(inCorso) return;
-    if(!db){ stato.textContent='⏳ Un attimo, il collegamento si sta ancora preparando'; return; }
-    const testo=input.value.trim();
-    if(!testo){ stato.textContent='✏️ Scrivi prima un messaggio'; return; }
-    if(VIETATE.some(p=>pulisci(testo).includes(pulisci(p)))){
-      stato.textContent='🛡️ Bloccato dal moderatore automatico: si parla pulito 🙂'; return;
-    }
-    inCorso=true; stato.textContent='⏳ Invio in corso...';
-    try{
-      const {data}=await db.auth.getSession();
-      const io=data.session?data.session.user:null;
-      let nome, uid=null;
-      if(io){
-        nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
-        uid=io.id;
-      }else{
-        nome=localStorage.getItem('soprannome');
-        if(!nome){
-          nome=prompt('Scegli un soprannome per scrivere nel box:');
-          if(!nome||!nome.trim()){ stato.textContent='✏️ Serve un soprannome per scrivere'; inCorso=false; return; }
-          nome=nome.trim().slice(0,25);
-          localStorage.setItem('soprannome',nome);
-        }
-        nome=nome+' (ospite)';
-      }
-      const stanza=document.getElementById('boxTitle').textContent.replace('💬 ','');
-      const {error}=await db.from('comments').insert(
-        {body:testo,author_name:nome,user_id:uid,room:stanza});
-      if(error){ stato.textContent='⚠️ Errore: '+error.message; inCorso=false; return; }
-      input.value='';
-      stato.textContent='✅ Messaggio inviato!';
-      document.querySelector('#boxChips button.on')?.click();
-    }catch(err){
-      stato.textContent='⚠️ Errore: '+err.message;
-    }
-    inCorso=false;
-  }
-  send.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); invia(); },true);
-  form.addEventListener('submit',e=>{ e.preventDefault(); e.stopPropagation(); invia(); },true);
-})();
-</script>
-<script>
-(function(){
-  const form=document.getElementById('boxForm');
-  const input=document.getElementById('boxInput');
-  if(!form||!input) return;
-  document.querySelectorAll('div').forEach(d=>{
-    if(d.textContent.includes('Box pronto')||d.textContent.includes('non trovato')||d.textContent.includes('Cerco il collegamento')) d.remove();
-  });
-  const stato=document.createElement('div');
-  stato.style.cssText='padding:6px 14px;background:#17212b;color:#9fb3c8;font-size:13px;font-family:Arial';
-  form.parentNode.insertBefore(stato,form);
-  stato.textContent='⏳ Preparo il box...';
-  let db=null;
-  async function cercaTesti(){
-    let testi=[document.documentElement.innerHTML];
-    const srcs=[...document.querySelectorAll('script[src]')]
-      .map(s=>s.src).filter(u=>u.startsWith(location.origin));
-    for(const u of srcs){
-      try{ testi.push(await (await fetch(u)).text()); }catch(e){}
-    }
-    return testi.join('\n');
-  }
-  function caricaLibreria(){
-    return new Promise(ok=>{
-      if(window.supabase) return ok();
-      const s=document.createElement('script');
-      s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-      s.onload=ok; s.onerror=ok;
-      document.head.appendChild(s);
-    });
-  }
-  (async()=>{
-    const testo=await cercaTesti();
-    const url=(testo.match(/https:\/\/[a-z0-9]+\.supabase\.co/)||[])[0];
-    const key=(testo.match(/sb_publishable_[A-Za-z0-9_\-]+/)||testo.match(/eyJ[A-Za-z0-9_\-\.]{20,}/)||[])[0];
-    await caricaLibreria();
-    if(!url||!key||!window.supabase){
-      stato.textContent='⚠️ Manca ancora: '+(url?'':'indirizzo ')+(key?'':'chiave ')+(window.supabase?'':'libreria');
-      return;
-    }
-    db=window.supabase.createClient(url,key);
-    stato.textContent='✅ Box pronto: scrivi e premi invia';
-  })();
-  const codici=[[99,97,122,122,111],[109,101,114,100,97],[115,116,114,111,110,122],[112,117,116,116,97,110],[118,97,102,102,97,110,99,117,108,111],[98,97,115,116,97,114,100],[99,111,103,108,105,111,110],[109,105,110,99,104,105,97],[116,114,111,105,97],[112,111,114,99,111,100,105,111],[100,105,111,99,97,110,101],[100,105,111,112,111,114,99,111],[112,111,114,99,97,109,97,100,111,110,110,97],[102,97,110,99,117,108,111],[97,109,109,97,122,122,97,116,105],[115,117,105,99,105,100,97,116,105]];
-  const VIETATE=codici.map(c=>String.fromCharCode(...c))
-    .concat(['http','www','.com','telegram','whatsapp']);
-  function pulisci(t){
-    return t.toLowerCase()
-      .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/@/g,'a')
-      .replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
-  }
-  let inCorso=false;
-  async function invia(){
-    if(inCorso) return;
-    if(!db){ stato.textContent='⏳ Un attimo, il box si sta ancora preparando'; return; }
-    const testo=input.value.trim();
-    if(!testo){ stato.textContent='✏️ Scrivi prima un messaggio'; return; }
-    if(VIETATE.some(p=>pulisci(testo).includes(pulisci(p)))){
-      stato.textContent='🛡️ Bloccato dal moderatore automatico: si parla pulito 🙂'; return;
-    }
-    inCorso=true; stato.textContent='⏳ Invio in corso...';
-    try{
-      const {data}=await db.auth.getSession();
-      const io=data.session?data.session.user:null;
-      let nome, uid=null;
-      if(io){
-        nome=io.user_metadata?.full_name||io.user_metadata?.name||io.email.split('@')[0];
-        uid=io.id;
-      }else{
-        nome=localStorage.getItem('soprannome');
-        if(!nome){
-          nome=prompt('Scegli un soprannome per scrivere nel box:');
-          if(!nome||!nome.trim()){ stato.textContent='✏️ Serve un soprannome per scrivere'; inCorso=false; return; }
-          nome=nome.trim().slice(0,25);
-          localStorage.setItem('soprannome',nome);
-        }
-        nome=nome+' (ospite)';
-      }
-      const stanza=document.getElementById('boxTitle').textContent.replace('💬 ','');
-      const {error}=await db.from('comments').insert(
-        {body:testo,author_name:nome,user_id:uid,room:stanza});
-      if(error){ stato.textContent='⚠️ Errore: '+error.message; inCorso=false; return; }
-      input.value='';
-      stato.textContent='✅ Messaggio inviato!';
-      document.querySelector('#boxChips button.on')?.click();
-    }catch(err){
-      stato.textContent='⚠️ Errore: '+err.message;
-    }
-    inCorso=false;
-  }
-  window.addEventListener('click',e=>{
-    if(e.target.closest('#boxSend')){
-      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); invia();
-    }
-  },true);
-  window.addEventListener('submit',e=>{
-    if(e.target.id==='boxForm'){
-      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); invia();
-    }
-  },true);
 })();
 </script>
 </body>
