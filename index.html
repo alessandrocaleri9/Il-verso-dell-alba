@@ -6,399 +6,96 @@
 <title>Il Verso dell’Alba 🌅 Una frase ogni mattina</title>
 <meta name="description" content="Il Verso dell’Alba: una frase, una poesia o un pensiero diverso ogni mattina.">
 <meta property="og:title" content="Il Verso dell’Alba 🌅">
-<meta property="og:description" content="Il Verso dell’Alba: una frase, una poesia o un pensiero diverso ogni mattina.">
+<meta property="og:description" content="Una frase, una poesia o un pensiero diverso ogni mattina.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f5a623">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#17110b;color:#e9dcc0;font-family:Georgia,serif;text-align:center}
-main{margin:20px;padding:36px 22px;max-width:520px;border:3px double #9c7c47;background:#231a10;box-shadow:0 0 40px #000 inset}
-h1{font-size:1.1rem;letter-spacing:3px;text-transform:uppercase;color:#c9a86a}
-#frase{font-size:1.6rem;line-height:1.5;font-style:italic}
-#autore{font-size:1.1rem;margin-bottom:4px}
-#fonte{font-size:.85rem;color:#a8946c}
-button{font-family:Georgia,serif;font-size:1rem;margin:8px 4px;padding:12px 18px;background:none;color:#e9dcc0;border:1px solid #9c7c47;border-radius:4px}
+body{margin:0;padding:20px 14px 100px;background:#17110b;color:#e9dcc0;font-family:Georgia,serif;text-align:center}
+main{max-width:520px;margin:auto}
+h1{color:#c9a86a;font-size:1.4rem;letter-spacing:2px}
+.carta{border:3px double #9c7c47;background:#231a10;border-radius:8px;padding:18px;margin:12px 0;box-shadow:0 0 40px #000 inset}
+.frase{font-size:1.5rem;line-height:1.5;font-style:italic}
+button,input,select{font:inherit;color:#e9dcc0;background:#231a10;border:1px solid #9c7c47;border-radius:6px;padding:10px;margin:4px;cursor:pointer}
+input,select{width:100%;box-sizing:border-box;margin:5px 0;cursor:text}
+#btnInstalla{background:#f5a623;color:#fff;border:none;border-radius:30px;padding:14px 22px;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#btnProprietario{display:block;margin:14px auto;background:#f5a623;color:#fff;border:none;border-radius:30px;padding:14px 22px;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#17110b;border-top:1px solid #9c7c47;padding-bottom:env(safe-area-inset-bottom);z-index:100}
+nav button{flex:1;border:0;font-size:.75rem;margin:0;padding:10px 0;border-radius:0}
+nav .on{background:#9c7c47;color:#fff}
+#chat{height:50vh;overflow:auto;text-align:left}
+#chat div{margin:8px 0;overflow-wrap:anywhere}
+#chat button{font-size:.7rem;padding:2px 6px}
+[hidden]{display:none!important}
+#finestraInstalla{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px}
+#finestraInstalla .scatola{background:#fff8ec;border-radius:18px;padding:26px;max-width:340px;width:100%;text-align:left;color:#3d2c14}
 </style>
 </head>
 <body>
 <main>
-<h1>Il Verso dell’Alba</h1>
-<p id="frase"></p>
-<p id="autore"></p>
-<p id="fonte"></p>
-<button id="wa">Invia su WhatsApp</button>
-<button id="altra">Un’altra frase</button>
-</main>
-<script>
-const F=[
-["Tutto il resto è degli altri, solo il tempo è nostro.","Seneca","Lettere a Lucilio, 1"],
-["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca","Lettere a Lucilio, 104"],
-["Il modo migliore di difendersi è non diventare come chi ti offende.","Marco Aurelio","Pensieri, libro 6"],
-["Basta discutere su come deve essere un uomo buono: siilo.","Marco Aurelio","Pensieri, libro 10"],
-["Non sono le cose a turbarci, ma i giudizi che diamo sulle cose.","Epitteto","Manuale, 5"],
-["Alcune cose dipendono da noi, altre no.","Epitteto","Manuale, 1"],
-["Cogli l’attimo, fidandoti il meno possibile del domani.","Orazio","Odi, libro 1"],
-["Chi ha cominciato è già a metà dell’opera.","Orazio","Epistole, libro 1"],
-["Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.","Dante","Inferno, canto 26"],
-["Non ragioniam di lor, ma guarda e passa.","Dante","Inferno, canto 3"],
-["E quindi uscimmo a riveder le stelle.","Dante","Inferno, canto 34"],
-["Perder tempo a chi più sa più spiace.","Dante","Purgatorio, canto 3"],
-["Chi vuol esser lieto, sia: di doman non c’è certezza.","Lorenzo de’ Medici","Canzona di Bacco"],
-["Il cuore ha le sue ragioni, che la ragione non conosce.","Pascal","Pensieri"],
-["L’uomo è solo una canna, la più debole della natura, ma è una canna che pensa.","Pascal","Pensieri"],
-["Una vita senza ricerca non è degna di essere vissuta.","Socrate","Platone, Apologia"],
-["Una rondine non fa primavera.","Aristotele","Etica a Nicomaco, libro 1"],
-["Non si può entrare due volte nello stesso fiume.","Eraclito","riferito da Platone, Cratilo"],
-["Sapere di sapere ciò che si sa, e di non sapere ciò che non si sa: questo è sapere.","Confucio","Dialoghi, libro 2"],
-["Non fare agli altri ciò che non vuoi sia fatto a te.","Confucio","Dialoghi, libro 15"],
-["Un viaggio di mille miglia comincia con un passo.","Laozi","Tao Te Ching, 64"],
-["La fortuna aiuta gli audaci.","Virgilio","Eneide, libro 10"],
-["Sono un uomo: niente di ciò che è umano mi è estraneo.","Terenzio","Il punitore di se stesso"],
-["Se accanto alla biblioteca hai un giardino, non ti mancherà nulla.","Cicerone","Lettere agli amici, libro 9"],
-["Abbi il coraggio di usare la tua intelligenza.","Kant","Che cos’è l’Illuminismo?"],
-["Tutte le cose eccellenti sono tanto difficili quanto rare.","Spinoza","Etica, parte 5"],
-["Chi ha un perché per vivere sopporta quasi ogni come.","Nietzsche","Crepuscolo degli idoli"],
-["Godi, fanciullo mio; stato soave, stagion lieta è cotesta.","Leopardi","Il sabato del villaggio"]
-];
-const $=id=>document.getElementById(id);
-function mescola(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
-let mazzo=null,pos=0;
-try{mazzo=JSON.parse(localStorage.getItem("mazzo"));pos=parseInt(localStorage.getItem("pos"))||0;}catch(e){}
-if(!Array.isArray(mazzo)||mazzo.length!==F.length){mazzo=mescola(F.map((_,k)=>k));pos=0;}
-if(pos<0||pos>=mazzo.length)pos=0;
-function salva(){try{localStorage.setItem("mazzo",JSON.stringify(mazzo));localStorage.setItem("pos",pos);}catch(e){}}
-function mostra(){const i=mazzo[pos];$("frase").textContent="«"+F[i][0]+"»";$("autore").textContent="— "+F[i][1];$("fonte").textContent="Fonte: "+F[i][2];}
-function avanti(){const ultima=mazzo[pos];pos++;if(pos>=mazzo.length){mazzo=mescola(F.map((_,k)=>k));if(mazzo[0]===ultima&&mazzo.length>1)[mazzo[0],mazzo[1]]=[mazzo[1],mazzo[0]];pos=0;}salva();mostra();}
-$("altra").onclick=avanti;
-$("wa").onclick=()=>{const i=mazzo[pos];location.href="https://wa.me/?text="+encodeURIComponent("«"+F[i][0]+"» — "+F[i][1]+"\n"+location.href);};
-function nuovoGiorno(){
-const oggi=new Date().toDateString();let ieri=null;
-try{ieri=localStorage.getItem("giorno");localStorage.setItem("giorno",oggi);}catch(e){}
-if(ieri&&ieri!==oggi)avanti();}
-salva();mostra();nuovoGiorno();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){nuovoGiorno();const d=document.querySelector(".data-oggi");if(d)d.textContent="🌅 "+new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});document.body.click();}});
-</script>
-<button id="btnInstalla" style="display:block;margin:24px auto;padding:14px 22px;font-size:17px;border:none;border-radius:30px;background:#f5a623;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">
-  📲 Metti Il Verso dell'Alba sul tuo telefono
-</button>
+<h1>🌅 Il Verso dell’Alba</h1>
 
-<div id="finestraInstalla" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#fff;border-radius:18px;padding:26px;max-width:340px;width:100%;text-align:left;font-family:sans-serif;color:#222">
+<section id="oggi">
+  <p id="data"></p>
+  <div class="carta" id="frase"></div>
+  <button id="altra">Un’altra frase</button><br>
+  <button id="btnInstalla">📲 Metti Il Verso dell'Alba sul tuo telefono</button>
+</section>
+
+<section id="emozioni" hidden><p>Come ti senti?</p><div id="stanze"></div><div id="stanza"></div></section>
+
+<section id="messaggi" hidden>
+  <button id="btnProprietario">📧 Scrivi al proprietario</button>
+  <p id="avviso"></p>
+  <div class="carta" id="chat"></div>
+  <input id="testo" maxlength="300" placeholder="Scrivi un messaggio">
+  <button id="invia">Invia</button>
+</section>
+
+<section id="preferite" hidden><h2>I tuoi preferiti</h2><div id="lista"></div></section>
+
+<section id="profilo" hidden>
+  <div class="carta" id="accesso">
+    <h2>Accedi</h2>
+    <input id="email" type="email" placeholder="Email">
+    <input id="pass" type="password" placeholder="Password (almeno 6 caratteri)">
+    <button id="entra">Accedi</button>
+    <button id="registra">Registrati</button>
+  </div>
+  <div class="carta" id="dati" hidden>
+    <h2>Il mio profilo</h2>
+    <input id="nome" maxlength="30" placeholder="Nome visibile in chat">
+    <label>Data di nascita (facoltativa)<input id="nascita" type="date"></label>
+    <select id="sesso">
+      <option value="">Sesso (facoltativo)</option>
+      <option>Donna</option><option>Uomo</option><option>Altro</option>
+    </select>
+    <button id="salvap">Salva</button>
+    <button id="esci">Esci</button>
+  </div>
+  <p id="msg"></p>
+  <details class="carta"><summary>Usa la frase come sfondo</summary>
+    <p>Fai uno screenshot della frase, apri la foto nella Galleria e scegli “Imposta come sfondo”. I nomi dei comandi possono cambiare da un telefono all’altro.</p>
+  </details>
+  <details class="carta"><summary>Privacy</summary>
+    <p>Email, profilo, preferiti e messaggi sono salvati su Supabase. Data di nascita e sesso li vedi solo tu nel sito. I messaggi in chat li leggono tutti gli iscritti.</p>
+  </details>
+</section>
+</main>
+
+<div id="finestraInstalla">
+  <div class="scatola">
     <h3 style="margin-top:0;text-align:center">🌅 Portaci con te</h3>
-    <div id="istruzioniInstalla" style="font-size:16px;line-height:1.7"></div>
-    <button onclick="document.getElementById('finestraInstalla').style.display='none'" style="display:block;margin:20px auto 0;padding:12px 28px;font-size:16px;border:none;border-radius:30px;background:#f5a623;color:#fff;cursor:pointer">
-      Ho capito
-    </button>
+    <div id="istruzioniInstalla" style="line-height:1.7"></div>
+    <button id="chiudiInstalla" style="display:block;margin:20px auto 0;background:#f5a623;color:#fff;border:none;border-radius:30px;padding:12px 28px">Ho capito</button>
   </div>
 </div>
 
-<script>
-document.getElementById('btnInstalla').onclick = function() {
-  var ua = navigator.userAgent;
-  var testo = '';
-  if (/iPhone|iPad|iPod/i.test(ua)) {
-    testo = '1. Tocca il pulsante <b>Condividi</b> in basso (il quadrato con la freccia in su) ⬆️<br>' +
-            '2. Scorri e tocca <b>Aggiungi alla schermata Home</b><br>' +
-            '3. Tocca <b>Aggiungi</b> in alto a destra<br><br>' +
-            'Fatto! Ogni mattina ci trovi sulla tua schermata, come un\'app. ☀️';
-  } else if (/Android/i.test(ua)) {
-    testo = '1. Tocca i <b>tre puntini</b> in alto a destra ⋮<br>' +
-            '2. Tocca <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)<br>' +
-            '3. Tocca <b>Aggiungi</b> per confermare<br><br>' +
-            'Fatto! Ogni mattina ci trovi sulla tua schermata, come un\'app. ☀️';
-  } else {
-    testo = 'Apri questo sito dal telefono e aggiungilo alla schermata Home: così ogni mattina la frase dell\'alba ti aspetta lì, come un\'app. ☀️';
-  }
-  document.getElementById('istruzioniInstalla').innerHTML = testo;
-  document.getElementById('finestraInstalla').style.display = 'flex';
-};
-</script>
-<script>
-(function() {
-  var oggi = new Date();
-  var testo = oggi.toLocaleDateString('it-IT', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-  });
-  testo = testo.charAt(0).toUpperCase() + testo.slice(1);
-  var div = document.createElement('div');
-  div.className = 'data-oggi';
-  div.textContent = '🌅 ' + testo;
-  div.style.cssText = 'text-align:center;font-family:sans-serif;font-size:15px;letter-spacing:1px;opacity:.75;padding:18px 10px 0';
-  document.body.insertBefore(div, document.body.firstChild);
-})();
-</script>
-<style>
-  body {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    padding: 10px 14px 40px !important;
-    box-sizing: border-box !important;
-  }
-  #extra, .data-oggi {
-    width: 100% !important;
-    max-width: 560px !important;
-    box-sizing: border-box !important;
-  }
-  #btnInstalla {
-    width: auto !important;
-    max-width: 92vw !important;
-    margin: 22px auto 0 !important;
-  }
-</style>
-<script>
-(function() {
-  var c = document.createElement('canvas');
-  c.width = 180; c.height = 180;
-  var x = c.getContext('2d');
-  var g = x.createLinearGradient(0, 0, 0, 180);
-  g.addColorStop(0, '#2b1055');
-  g.addColorStop(0.55, '#7597de');
-  g.addColorStop(1, '#f5a623');
-  x.fillStyle = g;
-  x.fillRect(0, 0, 180, 180);
-  x.fillStyle = '#ffd76e';
-  x.beginPath();
-  x.arc(90, 118, 42, Math.PI, 0);
-  x.fill();
-  x.fillStyle = '#1a1a2e';
-  x.fillRect(0, 118, 180, 62);
-  x.fillStyle = '#f5a623';
-  x.fillRect(0, 116, 180, 4);
-  var url = c.toDataURL('image/png');
-  ['icon', 'apple-touch-icon'].forEach(function(rel) {
-    var l = document.createElement('link');
-    l.rel = rel;
-    l.href = url;
-    document.head.appendChild(l);
-  });
-})();
-</script>
-<script data-goatcounter="https://ilversodellalba.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
-<div id="extra" style="width:100%;max-width:520px;margin:20px auto;padding:0 16px;box-sizing:border-box;text-align:center;font-family:Georgia,serif">
-  <button id="cuore" type="button" style="font:inherit;padding:10px 18px;cursor:pointer">♡ Salva tra le preferite</button>
-
-  <details style="margin-top:16px">
-    <summary>Le mie preferite</summary>
-    <ul id="lista" style="list-style:none;padding:0;text-align:left"></ul>
-  </details>
-
-  <details style="margin-top:16px">
-    <summary>Istruzioni per Android</summary>
-    <ol style="text-align:left">
-      <li>Apri questo sito con Chrome.</li>
-      <li>Fai uno screenshot della frase.</li>
-      <li>Apri la foto nella Galleria.</li>
-      <li>Nel menu scegli “Imposta come sfondo”.</li>
-      <li>Ripeti quando vuoi una frase nuova.</li>
-    </ol>
-    <p>I nomi dei comandi possono cambiare da un telefono all’altro.</p>
-  </details>
-</div>
-
-<script>
-(function () {
-  var cuore = document.getElementById('cuore');
-  var lista = document.getElementById('lista');
-  var chiave = 'preferite';
-
-  function trova(selettori) {
-    for (var i = 0; i < selettori.length; i++) {
-      var e = document.querySelector(selettori[i]);
-      if (e) return e;
-    }
-    return null;
-  }
-  function fraseAttuale() {
-    var f = trova(['#frase', '#quote', '#testo', 'blockquote', '.frase', '.quote']);
-    var a = trova(['#autore', '#author', '.autore', '.author', 'cite']);
-    if (!f) return '';
-    var testo = f.textContent.trim();
-    var autore = a ? a.textContent.trim() : '';
-    if (autore && testo.indexOf(autore) === -1) testo += ' (' + autore + ')';
-    return testo;
-  }
-  function leggi() {
-    try { return JSON.parse(localStorage.getItem(chiave)) || []; }
-    catch (e) { return []; }
-  }
-  function salva(v) {
-    try { localStorage.setItem(chiave, JSON.stringify(v)); }
-    catch (e) { alert('Il telefono non permette di salvare.'); }
-  }
-  function mostra() {
-    var v = leggi();
-    cuore.textContent = v.indexOf(fraseAttuale()) > -1 ? '♥ Salvata' : '♡ Salva tra le preferite';
-    lista.innerHTML = '';
-    v.forEach(function (t) {
-      var li = document.createElement('li');
-      var x = document.createElement('button');
-      li.textContent = t + ' ';
-      li.style.marginBottom = '12px';
-      x.type = 'button';
-      x.textContent = 'Togli';
-      x.onclick = function () {
-        salva(leggi().filter(function (y) { return y !== t; }));
-        mostra();
-      };
-      li.appendChild(x);
-      lista.appendChild(li);
-    });
-  }
-  cuore.onclick = function () {
-    var t = fraseAttuale();
-    if (!t) { alert('Non trovo la frase: serve una piccola modifica.'); return; }
-    var v = leggi();
-    var i = v.indexOf(t);
-    if (i > -1) v.splice(i, 1); else v.push(t);
-    salva(v);
-    mostra();
-  };
-  var stile = getComputedStyle(document.body);
-  if (stile.display === 'flex') document.body.style.flexDirection = 'column';
-  document.addEventListener('click', function () { setTimeout(mostra, 100); });
-  mostra();
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var db = window.supabase.createClient(
-  'https://qzjismfqlauggxlldsoh.supabase.co',
-  'sb_publishable_TTe48T0TVX-YbeWd69F1fA_pleBCMhl'
-);
-</script>
-<script>
-(function(){
-var btn=document.createElement('button');
-btn.textContent='Accedi';
-btn.style.cssText='position:fixed;top:12px;right:12px;z-index:10000;padding:8px 14px;border-radius:20px;border:1px solid #9c7c47;background:#fff8ec;color:#5b4322;font-family:Georgia,serif;cursor:pointer';
-document.body.appendChild(btn);
-var box=document.createElement('div');
-box.style.cssText='display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.55);align-items:center;justify-content:center';
-box.innerHTML='<div style="background:#fff8ec;padding:22px;border-radius:12px;width:86%;max-width:340px;font-family:Georgia,serif;color:#3d2c14">'
-+'<h3 style="margin:0 0 14px">Il tuo account</h3>'
-+'<input id="lgEmail" type="email" placeholder="Email" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:1px solid #c9b48a;border-radius:6px">'
-+'<input id="lgPass" type="password" placeholder="Password (min. 6 caratteri)" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:14px;border:1px solid #c9b48a;border-radius:6px">'
-+'<button id="lgIn" style="width:100%;padding:11px;margin-bottom:8px;border:0;border-radius:6px;background:#9c7c47;color:#fff;cursor:pointer">Accedi</button>'
-+'<button id="lgUp" style="width:100%;padding:11px;margin-bottom:8px;border:1px solid #9c7c47;border-radius:6px;background:transparent;color:#5b4322;cursor:pointer">Registrati</button>'
-+'<button id="lgOut" style="display:none;width:100%;padding:11px;margin-bottom:8px;border:1px solid #b00;border-radius:6px;background:transparent;color:#b00;cursor:pointer">Esci</button>'
-+'<button id="lgClose" style="width:100%;padding:8px;border:0;background:transparent;color:#777;cursor:pointer">Chiudi</button>'
-+'<p id="lgMsg" style="margin:10px 0 0;font-size:.9rem"></p></div>';
-document.body.appendChild(box);
-var msg=box.querySelector('#lgMsg');
-var utente=null, inCorso=null;
-function locali(){try{return JSON.parse(localStorage.getItem('preferite'))||[]}catch(e){return[]}}
-function leggiK(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function scriviK(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function base(){try{return JSON.parse(leggiK('sincronizzate'))||[]}catch(e){return[]}}
-function salvaLocali(v){try{localStorage.setItem('preferite',JSON.stringify(v))}catch(e){}}
-btn.onclick=function(){box.style.display='flex'};
-box.querySelector('#lgClose').onclick=function(){box.style.display='none'};
-box.onclick=function(e){if(e.target===box)box.style.display='none'};
-function credenziali(){return{email:box.querySelector('#lgEmail').value.trim(),password:box.querySelector('#lgPass').value}}
-box.querySelector('#lgIn').onclick=async function(){
- var c=credenziali(); msg.textContent='Un attimo...';
- var r=await db.auth.signInWithPassword(c);
- msg.textContent=r.error?('Errore: '+r.error.message):'Bentornato!';
- if(!r.error)setTimeout(function(){box.style.display='none'},700);
-};
-box.querySelector('#lgUp').onclick=async function(){
- var c=credenziali(); msg.textContent='Un attimo...';
- var r=await db.auth.signUp(c);
- msg.textContent=r.error?('Errore: '+r.error.message):'Account creato, sei dentro!';
- if(!r.error)setTimeout(function(){box.style.display='none'},900);
-};
-box.querySelector('#lgOut').onclick=async function(){
- msg.textContent='Un attimo...';
- if(inCorso)await inCorso;
- if(!await sincronizza()){msg.textContent='Non riesco a salvare le preferite online. Controlla la connessione e riprova.';return;}
- var r=await db.auth.signOut();
- if(r.error){msg.textContent='Errore: '+r.error.message;return;}
- salvaLocali([]);scriviK('sincronizzate','[]');scriviK('proprietario','');
- document.body.click();
- msg.textContent='Sei uscito. Le preferite restano nel tuo account.';
-};
-function sincronizza(){
- if(!utente)return Promise.resolve(false);
- if(!inCorso)inCorso=unisci(utente.id).catch(function(){return false}).finally(function(){inCorso=null});
- return inCorso;
-}
-async function unisci(id){
- var prima=leggiK('proprietario');
- if(prima&&prima!==id){salvaLocali([]);scriviK('sincronizzate','[]');}
- scriviK('proprietario',id);
- var r=await db.from('favorites').select('verse_id').eq('user_id',id);
- if(r.error)return false;
- var remote=r.data.map(function(x){return x.verse_id}), loc=locali(), b=base();
- var unite=Array.from(new Set(loc.concat(remote))).filter(function(t){
-  return b.indexOf(t)===-1||(loc.indexOf(t)>-1&&remote.indexOf(t)>-1);
- });
- var su=unite.filter(function(t){return remote.indexOf(t)===-1});
- var giu=remote.filter(function(t){return unite.indexOf(t)===-1});
- if(su.length&&(await db.from('favorites').insert(su.map(function(t){return{user_id:id,verse_id:t}}))).error)return false;
- for(var i=0;i<giu.length;i++){
-  if((await db.from('favorites').delete().eq('user_id',id).eq('verse_id',giu[i])).error)return false;
- }
- // tiene conto dei tocchi fatti mentre si sincronizzava
- var ora=locali();
- var finali=unite.filter(function(t){return loc.indexOf(t)===-1||ora.indexOf(t)>-1}).concat(ora.filter(function(t){return loc.indexOf(t)===-1}));
- salvaLocali(finali);scriviK('sincronizzate',JSON.stringify(unite));
- document.body.click();
- return true;
-}
-setInterval(function(){
- if(utente&&JSON.stringify(locali().slice().sort())!==JSON.stringify(base().slice().sort()))sincronizza();
-},3000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)sincronizza()});
-db.auth.onAuthStateChange(function(ev,session){
- utente=session?session.user:null;
- btn.textContent=utente?'Il mio account':'Accedi';
- box.querySelector('#lgOut').style.display=utente?'block':'none';
- box.querySelector('#lgIn').style.display=utente?'none':'block';
- box.querySelector('#lgUp').style.display=utente?'none':'block';
- if(utente)setTimeout(sincronizza,0);
-});
-})();
-</script>
-  <!DOCTYPE html>
-<html lang="it"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Il Verso dell’Alba</title>
-<meta name="description" content="Una frase diversa ogni mattina.">
-<meta property="og:title" content="Il Verso dell’Alba 🌅">
-<meta property="og:description" content="Una frase diversa ogni mattina.">
-<style>
-body{margin:0;padding:20px 14px 100px;background:#17110b;color:#e9dcc0;font-family:Georgia,serif;text-align:center}
-main{max-width:520px;margin:auto}h1{color:#c9a86a;font-size:1.4rem}
-.carta{border:1px solid #9c7c47;background:#231a10;border-radius:8px;padding:18px;margin:12px 0}
-button,input,select{font:inherit;color:inherit;background:#231a10;border:1px solid #9c7c47;border-radius:6px;padding:10px;margin:4px}
-input,select{width:100%;box-sizing:border-box;margin:5px 0}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#17110b;border-top:1px solid #9c7c47;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;font-size:.75rem;margin:0;padding:10px 0}nav .on{background:#9c7c47;color:#fff}
-#chat{height:50vh;overflow:auto;text-align:left}#chat div{margin:8px 0;overflow-wrap:anywhere}#chat button{font-size:.7rem;padding:2px 6px}
-[hidden]{display:none!important}
-</style></head><body><main>
-<h1>🌅 Il Verso dell’Alba</h1>
-<section id="oggi"><p id="data"></p><div class="carta" id="frase"></div>
-<button id="altra">Un’altra frase</button></section>
-<section id="emozioni" hidden><p>Come ti senti?</p><div id="stanze"></div><div id="stanza"></div></section>
-<section id="messaggi" hidden><p id="avviso"></p><div class="carta" id="chat"></div>
-<input id="testo" maxlength="300" placeholder="Scrivi un messaggio"><button id="invia">Invia</button></section>
-<section id="preferite" hidden><h2>I tuoi preferiti</h2><div id="lista"></div></section>
-<section id="profilo" hidden>
-<div class="carta" id="accesso"><h2>Accedi</h2><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (almeno 6 caratteri)"><button id="entra">Accedi</button><button id="registra">Registrati</button></div>
-<div class="carta" id="dati" hidden><h2>Il mio profilo</h2><input id="nome" maxlength="30" placeholder="Nome visibile in chat"><label>Data di nascita (facoltativa)<input id="nascita" type="date"></label>
-<select id="sesso"><option value="">Sesso (facoltativo)</option><option>Donna</option><option>Uomo</option><option>Altro</option></select><button id="salvap">Salva</button><button id="esci">Esci</button></div>
-<p id="msg"></p>
-<details class="carta"><summary>Metti il sito sul telefono</summary><p>iPhone: Condividi, poi “Aggiungi alla schermata Home”.</p><p>Android: menu ⋮, poi “Aggiungi a schermata Home”.</p></details>
-<details class="carta"><summary>Usa la frase come sfondo</summary><p>Fai uno screenshot, apri la foto e scegli “Imposta come sfondo”.</p></details>
-<details class="carta"><summary>Privacy</summary><p>Email, profilo, preferiti e messaggi sono salvati su Supabase. Data di nascita e sesso li vedi solo tu nel sito. I messaggi in chat li leggono tutti gli iscritti.</p></details>
-</section></main>
 <nav></nav>
+
 <script data-goatcounter="https://ilversodellalba.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
+const EMAIL_PROPRIETARIO='alessandrocaleri9@gmail.com';
 const F=[
 ["Tutto il resto è degli altri, solo il tempo è nostro.","Seneca","Lettere a Lucilio, 1"],
 ["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca","Lettere a Lucilio, 104"],
@@ -427,79 +124,215 @@ const F=[
 ["Abbi il coraggio di usare la tua intelligenza.","Kant","Che cos’è l’Illuminismo?"],
 ["Tutte le cose eccellenti sono tanto difficili quanto rare.","Spinoza","Etica, parte 5"],
 ["Chi ha un perché per vivere sopporta quasi ogni come.","Nietzsche","Crepuscolo degli idoli"],
-["Godi, fanciullo mio; stato soave, stagion lieta è cotesta.","Leopardi","Il sabato del villaggio"]
+["Godi, fanciullo mio; stato soave, stagion lieta è cotesta.","Leopardi","Il sabato del villaggio"],
+["La vita è breve, l’arte è lunga.","Ippocrate","Aforismi, 1"],
+["Conosci te stesso.","Iscrizione di Delfi","Tempio di Apollo"],
+["Niente di troppo.","Iscrizione di Delfi","Tempio di Apollo"],
+["L’abitudine è una seconda natura.","Cicerone","De finibus"],
+["La speranza è l’ultima a morire.","Proverbio latino","attribuito a Cicerone"],
+["Mentre rimandiamo, la vita passa.","Seneca","Lettere a Lucilio, 1"],
+["Nessun vento è favorevole per chi non sa dove andare.","Seneca","Lettere a Lucilio, 71"],
+["La felicità della tua vita dipende dalla qualità dei tuoi pensieri.","Marco Aurelio","Pensieri, libro 5"],
+["L’anima si tinge del colore dei suoi pensieri.","Marco Aurelio","Pensieri, libro 5"],
+["Non aspettarti la Repubblica di Platone: accontentati di un piccolo passo avanti.","Marco Aurelio","Pensieri, libro 9"],
+["Prima dì a te stesso chi vuoi essere, poi fa’ ciò che devi fare.","Epitteto","Diatribe, libro 3"],
+["L’uomo è infelice perché non sa di essere felice.","Dostoevskij","I demoni"],
+["La bellezza salverà il mondo.","Dostoevskij","L’idiota"],
+["Tutti pensano a cambiare il mondo, nessuno a cambiare se stesso.","Tolstoj","attribuita"],
+["Se vuoi essere felice, sii felice.","Tolstoj","attribuita"],
+["L’essenziale è invisibile agli occhi.","Saint-Exupéry","Il Piccolo Principe"],
+["Si vede bene solo col cuore.","Saint-Exupéry","Il Piccolo Principe"],
+["Diventi responsabile per sempre di ciò che hai addomesticato.","Saint-Exupéry","Il Piccolo Principe"],
+["Non si vede bene che col cuore, e il tempo delle rose è breve.","Rilke","Lettere a un giovane poeta"],
+["Vivi le domande ora, forse un giorno vivrai le risposte.","Rilke","Lettere a un giovane poeta"],
+["La pazienza è amara, ma il suo frutto è dolce.","Rousseau","attribuita"],
+["Chi è padrone di sé è padrone del mondo.","Proverbio","tradizione popolare"],
+["La calma è la virtù dei forti.","Proverbio","tradizione popolare"],
+["Dopo la pioggia viene il sereno.","Proverbio","tradizione popolare"],
+["Chi semina vento raccoglie tempesta.","Proverbio biblico","Osea, 8"],
+["Amor, ch’a nullo amato amar perdona.","Dante","Inferno, canto 5"],
+["Pace non trovo, et non ò da far guerra.","Petrarca","Canzoniere, 134"],
+["Sempre caro mi fu quest’ermo colle.","Leopardi","L’infinito"],
+["E il naufragar m’è dolce in questo mare.","Leopardi","L’infinito"]
 ];
 const $=id=>document.getElementById(id);
-const db=window.supabase&&supabase.createClient('https://qzjismfqlauggxlldsoh.supabase.co','sb_publishable_TTe48T0TVX-YbeWd69F1fA_pleBCMhl');
+const db=window.supabase&&supabase.createClient(
+  'https://qzjismfqlauggxlldsoh.supabase.co',
+  'sb_publishable_TTe48T0TVX-YbeWd69F1fA_pleBCMhl'
+);
 const leggi=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const scrivi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let utente=null,extra=0;
+let utente=null,extra=0,pagina='oggi';
 const chiave=f=>'«'+f[0]+'» (— '+f[1]+')';
 function el(tag,testo,dove,click){const e=document.createElement(tag);e.textContent=testo;if(click)e.onclick=click;dove.appendChild(e);return e}
-function carta(f,dove){
- el('p','«'+f[0]+'»',dove).style.fontSize='1.4rem';el('p','— '+f[1],dove);el('small','Fonte: '+f[2],dove);el('br','',dove);
- const t=chiave(f),b=el('button',leggi('preferite',[]).includes(t)?'♥ Salvata':'♡ Salva',dove,()=>{preferito(t);b.textContent=leggi('preferite',[]).includes(t)?'♥ Salvata':'♡ Salva'});
- el('button','WhatsApp',dove,()=>condividi(t));
-}
 const condividi=t=>location.href='https://wa.me/?text='+encodeURIComponent(t+'\n'+location.href.split('#')[0]);
+
+$('btnProprietario').onclick=()=>{
+  location.href='mailto:'+EMAIL_PROPRIETARIO+
+    '?subject='+encodeURIComponent('Il Verso dell’Alba 🌅')+
+    '&body='+encodeURIComponent('Ciao Alessandro, ti scrivo dal sito Il Verso dell’Alba.\n\n');
+};
+
+function carta(f,dove){
+  el('p','«'+f[0]+'»',dove).className='frase';
+  el('p','— '+f[1],dove);
+  el('small','Fonte: '+f[2],dove);
+  el('br','',dove);
+  const t=chiave(f);
+  const b=el('button',leggi('preferite',[]).includes(t)?'♥ Salvata':'♡ Salva',dove,
+    async()=>{await preferito(t);b.textContent=leggi('preferite',[]).includes(t)?'♥ Salvata':'♡ Salva'});
+  el('button','WhatsApp',dove,()=>condividi(t));
+}
 async function preferito(t){
- let v=leggi('preferite',[]);const c=v.includes(t);
- if(utente){const q=db.from('favorites');const r=c?await q.delete().eq('user_id',utente.id).eq('verse_id',t):await q.insert({user_id:utente.id,verse_id:t});if(r.error){$('msg').textContent=r.error.message;return alert('Non salvata, riprova.')}}
- v=leggi('preferite',[]).filter(x=>x!==t);if(!c)v.push(t);scrivi('preferite',v);oggi();
+  let v=leggi('preferite',[]);const c=v.includes(t);
+  if(utente){
+    const q=db.from('favorites');
+    const r=c?await q.delete().eq('user_id',utente.id).eq('verse_id',t)
+             :await q.insert({user_id:utente.id,verse_id:t});
+    if(r.error){$('msg').textContent=r.error.message;return alert('Non salvata, riprova.')}
+  }
+  v=leggi('preferite',[]).filter(x=>x!==t);
+  if(!c)v.push(t);
+  scrivi('preferite',v);
 }
 function oggi(){
- const d=new Date();$('data').textContent=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
- const g=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);
- $('frase').textContent='';carta(F[(g+extra)%F.length],$('frase'));
+  const d=new Date();
+  let s=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('data').textContent='🌅 '+s.charAt(0).toUpperCase()+s.slice(1);
+  const g=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);
+  $('frase').textContent='';
+  carta(F[((g+extra)%F.length+F.length)%F.length],$('frase'));
 }
 function preferiti(){
- const l=$('lista'),v=leggi('preferite',[]);l.textContent=v.length?'':'Nessuna frase salvata.';
- v.forEach(t=>{const c=el('div',t,l);c.className='carta';el('br','',c);el('button','WhatsApp',c,()=>condividi(t));el('button','Togli',c,async()=>{await preferito(t);preferiti()})});
+  const l=$('lista'),v=leggi('preferite',[]);
+  l.textContent=v.length?'':'Nessuna frase salvata.';
+  v.forEach(t=>{
+    const c=el('div',t,l);c.className='carta';el('br','',c);
+    el('button','WhatsApp',c,()=>condividi(t));
+    el('button','Togli',c,async()=>{await preferito(t);preferiti()});
+  });
 }
-const E={'😟 In ansia':[4,5,0,20],'😢 Triste':[26,10,2],'💪 Serve coraggio':[1,7,21,24],'😊 Felice':[6,12,27,23],'🤔 Pensieroso':[13,14,15,18]};
-Object.keys(E).forEach(n=>el('button',n,$('stanze'),()=>{const s=$('stanza');s.textContent='';E[n].forEach(i=>{const c=el('div','',s);c.className='carta';carta(F[i],c)})}));
-const voci={oggi:'🌅 Oggi',emozioni:'💛 Stanze',messaggi:'💬 Chat',preferite:'♥ Preferiti',profilo:'👤 Profilo'};
-let pagina='oggi';
-for(const k in voci)el('button',voci[k],document.querySelector('nav'),()=>vai(k)).id='n_'+k;
-function vai(k){pagina=k;for(const p in voci){$(p).hidden=p!==k;$('n_'+p).className=p===k?'on':''}if(k==='oggi')oggi();if(k==='preferite')preferiti();if(k==='messaggi')chat()}
-async function chat(){
- $('avviso').textContent=utente?'Sii gentile. Niente parolacce o bestemmie.':'Per usare la chat accedi dal Profilo.';
- $('chat').hidden=$('testo').hidden=$('invia').hidden=!utente;if(!utente)return;
- const r=await db.from('messaggi').select('*').order('id',{ascending:false}).limit(50);
- if(r.error)return $('avviso').textContent='Chat non disponibile.';
- const no=leggi('bloccati',[]),c=$('chat');c.textContent='';
- r.data.reverse().filter(m=>!no.includes(m.user_id)).forEach(m=>{const d=el('div','',c);el('b',m.nome+': ',d);el('span',m.testo+' ',d);
- if(m.user_id===utente.id)el('button','Elimina',d,async()=>{await db.from('messaggi').delete().eq('id',m.id);chat()});
- else{el('button','Segnala',d,async()=>{const x=await db.from('segnalazioni').insert({messaggio_id:m.id,testo:m.testo,autore:m.user_id});alert(x.error?'Non inviata.':'Segnalato.')});
- el('button','Blocca',d,()=>{scrivi('bloccati',[...no,m.user_id]);chat()})}});
- c.scrollTop=c.scrollHeight;
-}
-$('invia').onclick=async()=>{const t=$('testo').value.trim();if(!t)return;
- const r=await db.from('messaggi').insert({testo:t,nome:$('nome').value.trim()||'Anonimo'});
- if(r.error)return alert(r.error.message.includes('vietate')?'Parole non permesse.':'Messaggio non inviato.');
- $('testo').value='';chat()};
-setInterval(()=>{if(pagina==='messaggi'&&!document.hidden&&utente)chat()},8000);
-async function login(m){if(!db)return $('msg').textContent='Servizio non disponibile.';
- const r=await db.auth[m]({email:$('email').value.trim(),password:$('pass').value});
- $('msg').textContent=r.error?r.error.message:r.data.session?'Benvenuto!':'Controlla la tua email per confermare.'}
-$('entra').onclick=()=>login('signInWithPassword');$('registra').onclick=()=>login('signUp');
-$('salvap').onclick=async()=>{const r=await db.from('profili').upsert({user_id:utente.id,nome:$('nome').value.trim(),nascita:$('nascita').value||null,sesso:$('sesso').value});$('msg').textContent=r.error?(r.error.message.includes('vietate')?'Nome non permesso.':'Non salvato.'):'Salvato.'};
-$('esci').onclick=async()=>{await db.auth.signOut();scrivi('preferite',[]);scrivi('proprietario','');['nome','nascita','sesso','pass'].forEach(i=>$(i).value='')};
-async function carica(){
- const id=utente.id,prima=leggi('proprietario','');
- const p=await db.from('profili').select('*').eq('user_id',id).maybeSingle();
- ['nome','nascita','sesso'].forEach(k=>$(k).value=p.data?.[k]||'');
- const r=await db.from('favorites').select('verse_id').eq('user_id',id);if(r.error)return;
- const remote=r.data.map(x=>x.verse_id),loc=prima&&prima!==id?[]:leggi('preferite',[]);
- const su=prima===id?[]:loc.filter(t=>!remote.includes(t));
- if(su.length&&(await db.from('favorites').insert(su.map(t=>({user_id:id,verse_id:t})))).error)return;
- scrivi('preferite',[...new Set([...remote,...su])]);scrivi('proprietario',id);vai(pagina);
-}
-if(db)db.auth.onAuthStateChange((e,s)=>{const nuovo=s?.user||null,cambia=nuovo?.id!==utente?.id;utente=nuovo;$('accesso').hidden=!!utente;$('dati').hidden=!utente;if(cambia&&utente)setTimeout(carica,0);if(cambia)setTimeout(()=>vai(pagina),0)});
-$('altra').onclick=()=>{extra++;oggi()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pagina==='oggi'){extra=0;oggi()}});
-vai('oggi');
-</script></body></html>
+const E={'😟 In ansia':[4,5,0,20,36,51],'😢 Triste':[26,10,2,52,55],'💪 Serve coraggio':[1,7,21,24,38,49],'😊 Felice':[6,12,27,23,43,44],'🤔 Pensieroso':[13,14,15,18,35,46]};
+Object.keys(E).forEach(n=>el('button',n,$('stanze'),()=>{
+  const s=$('stanza');s.textContent='';
+  E[n].forEach(i=>{const c=el('div','',s);c.className='carta';carta(F[i],c)});
+}));
 
+const voci={oggi:'🌅 Oggi',emozioni:'💛 Stanze',messaggi:'💬 Chat',preferite:'♥ Preferiti',profilo:'👤 Profilo'};
+for(const k in voci)el('button',voci[k],document.querySelector('nav'),()=>vai(k)).id='n_'+k;
+function vai(k){
+  pagina=k;
+  for(const p in voci){$(p).hidden=p!==k;$('n_'+p).className=p===k?'on':''}
+  if(k==='oggi')oggi();
+  if(k==='preferite')preferiti();
+  if(k==='messaggi')chat();
+}
+
+async function chat(){
+  $('avviso').textContent=utente?'Sii gentile. Niente parolacce o bestemmie.':'Per usare la chat accedi dal Profilo.';
+  $('chat').hidden=$('testo').hidden=$('invia').hidden=!utente;
+  if(!utente)return;
+  const r=await db.from('messaggi').select('*').order('id',{ascending:false}).limit(50);
+  if(r.error)return $('avviso').textContent='Chat non disponibile.';
+  const no=leggi('bloccati',[]),c=$('chat');c.textContent='';
+  r.data.reverse().filter(m=>!no.includes(m.user_id)).forEach(m=>{
+    const d=el('div','',c);
+    el('b',m.nome+': ',d);el('span',m.testo+' ',d);
+    if(m.user_id===utente.id){
+      el('button','Elimina',d,async()=>{await db.from('messaggi').delete().eq('id',m.id);chat()});
+    }else{
+      el('button','Segnala',d,async()=>{
+        const x=await db.from('segnalazioni').insert({messaggio_id:m.id,testo:m.testo,autore:m.user_id});
+        alert(x.error?'Non inviata.':'Segnalato.');
+      });
+      el('button','Blocca',d,()=>{scrivi('bloccati',[...no,m.user_id]);chat()});
+    }
+  });
+  c.scrollTop=c.scrollHeight;
+}
+$('invia').onclick=async()=>{
+  const t=$('testo').value.trim();if(!t)return;
+  const r=await db.from('messaggi').insert({testo:t,nome:$('nome').value.trim()||'Anonimo'});
+  if(r.error)return alert(r.error.message.includes('vietate')?'Parole non permesse.':'Messaggio non inviato.');
+  $('testo').value='';chat();
+};
+setInterval(()=>{if(pagina==='messaggi'&&!document.hidden&&utente)chat()},8000);
+
+async function login(m){
+  if(!db)return $('msg').textContent='Servizio non disponibile.';
+  const r=await db.auth[m]({email:$('email').value.trim(),password:$('pass').value});
+  $('msg').textContent=r.error?r.error.message:r.data.session?'Benvenuto!':'Controlla la tua email per confermare.';
+}
+$('entra').onclick=()=>login('signInWithPassword');
+$('registra').onclick=()=>login('signUp');
+$('salvap').onclick=async()=>{
+  const r=await db.from('profili').upsert({user_id:utente.id,nome:$('nome').value.trim(),nascita:$('nascita').value||null,sesso:$('sesso').value});
+  $('msg').textContent=r.error?(r.error.message.includes('vietate')?'Nome non permesso.':'Non salvato.'):'Salvato.';
+};
+$('esci').onclick=async()=>{
+  await db.auth.signOut();
+  scrivi('preferite',[]);scrivi('proprietario','');
+  ['nome','nascita','sesso','pass'].forEach(i=>$(i).value='');
+};
+async function carica(){
+  const id=utente.id,prima=leggi('proprietario','');
+  const p=await db.from('profili').select('*').eq('user_id',id).maybeSingle();
+  ['nome','nascita','sesso'].forEach(k=>$(k).value=p.data?.[k]||'');
+  const r=await db.from('favorites').select('verse_id').eq('user_id',id);
+  if(r.error)return;
+  const remote=r.data.map(x=>x.verse_id);
+  const loc=prima&&prima!==id?[]:leggi('preferite',[]);
+  const su=prima===id?[]:loc.filter(t=>!remote.includes(t));
+  if(su.length&&(await db.from('favorites').insert(su.map(t=>({user_id:id,verse_id:t})))).error)return;
+  scrivi('preferite',[...new Set([...remote,...su])]);
+  scrivi('proprietario',id);
+  vai(pagina);
+}
+if(db)db.auth.onAuthStateChange((e,s)=>{
+  const nuovo=s?.user||null,cambia=nuovo?.id!==utente?.id;
+  utente=nuovo;
+  $('accesso').hidden=!!utente;
+  $('dati').hidden=!utente;
+  if(cambia&&utente)setTimeout(carica,0);
+  if(cambia)setTimeout(()=>vai(pagina),0);
+});
+
+$('altra').onclick=()=>{extra++;oggi()};
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&pagina==='oggi'){extra=0;oggi()}
+});
+
+$('btnInstalla').onclick=function(){
+  const ua=navigator.userAgent;let testo;
+  if(/iPhone|iPad|iPod/i.test(ua)){
+    testo='1. Tocca il pulsante <b>Condividi</b> in basso (il quadrato con la freccia in su) ⬆️<br>2. Scorri e tocca <b>Aggiungi alla schermata Home</b><br>3. Tocca <b>Aggiungi</b> in alto a destra<br><br>Fatto! Ogni mattina ci trovi sulla tua schermata, come un\'app. ☀️';
+  }else if(/Android/i.test(ua)){
+    testo='1. Tocca i <b>tre puntini</b> in alto a destra ⋮<br>2. Tocca <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>)<br>3. Tocca <b>Aggiungi</b> per confermare<br><br>Fatto! Ogni mattina ci trovi sulla tua schermata, come un\'app. ☀️';
+  }else{
+    testo='Apri questo sito dal telefono e aggiungilo alla schermata Home: così ogni mattina la frase dell\'alba ti aspetta lì, come un\'app. ☀️';
+  }
+  $('istruzioniInstalla').innerHTML=testo;
+  $('finestraInstalla').style.display='flex';
+};
+$('chiudiInstalla').onclick=()=>$('finestraInstalla').style.display='none';
+$('finestraInstalla').onclick=e=>{if(e.target.id==='finestraInstalla')e.target.style.display='none'};
+
+(function(){
+  const c=document.createElement('canvas');c.width=180;c.height=180;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,180);
+  g.addColorStop(0,'#2b1055');g.addColorStop(0.55,'#7597de');g.addColorStop(1,'#f5a623');
+  x.fillStyle=g;x.fillRect(0,0,180,180);
+  x.fillStyle='#ffd76e';x.beginPath();x.arc(90,118,42,Math.PI,0);x.fill();
+  x.fillStyle='#1a1a2e';x.fillRect(0,118,180,62);
+  x.fillStyle='#f5a623';x.fillRect(0,116,180,4);
+  const url=c.toDataURL('image/png');
+  ['icon','apple-touch-icon'].forEach(rel=>{
+    const l=document.createElement('link');l.rel=rel;l.href=url;document.head.appendChild(l);
+  });
+})();
+
+vai('oggi');
+</script>
 </body>
 </html>
